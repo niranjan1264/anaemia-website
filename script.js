@@ -7,11 +7,13 @@
   var lang = readLang();
   var plate = {};                                  // chosen item per group, e.g. { grain: "ragi" }
   var quiz = { index: 0, picked: null, score: 0, done: false };
+  var plateStep = 0;                               // food group shown in the plate builder
   var group = 0;                                   // survey group shown as 100 people
   var have = { rice: true, pulses: true };         // ticked items in the ration guide
+  var lastHave = "";                               // item tapped last in the ration guide
   var guesses = {};                                // true/false guess for each myth
   var sort = newSort();                            // "with the meal, or later?" game
-  var timer = null;                                // class timer: { step, left, end, paused }
+  var timer = null;                                // self-running class, see startStep()
 
   function newSort() { return { index: 0, score: 0, last: null, placed: { meal: [], later: [] } }; }
   function $(id) { return document.getElementById(id); }
@@ -58,6 +60,9 @@
     return '<g transform="translate(' + x + ' ' + y + ') rotate(' + turn + ')"><path d="M0 24C-17 8 -15 -14 0 -26C15 -14 17 8 0 24z" fill="' + fillColor +
       '"/><path d="M0 32V-18M0 8l-8 -9M0 8l8 -9M0 -3l-6 -7M0 -3l6 -7" fill="none" stroke="' + vein + '" stroke-width="2.5" stroke-linecap="round"/></g>';
   }
+  function disc(edge, base, spots) {
+    return '<circle r="42" fill="' + edge + '"/><circle r="39" fill="' + base + '"/>' + dots([[-16, -14], [12, -20], [20, 8], [-6, 8], [-22, 14], [6, 25]], 6, spots);
+  }
   function slice(x, y, r, rind, flesh, line) {
     var spokes = "";
     for (var a = 0; a < 360; a += 60) spokes += '<path d="M0 0V' + (-r + 6) + '" transform="rotate(' + a + ')" stroke="' + line + '" stroke-width="2.5"/>';
@@ -83,6 +88,36 @@
     tea: function () { return tumbler("#c08250"); },
     coffee: function () { return tumbler("#6e422a"); },
     water: function () { return tumbler("#bfdde6"); },
+    ragirotti: function () { return disc("#5e3526", "#8a5a42", "#6d4230"); },
+    ragidosa: function () { return '<path d="M-44 14C-40 -22 -10 -38 30 -32C46 -20 46 8 34 24C6 34 -26 32 -44 14z" fill="#6d4230"/><path d="M-38 12C-32 -14 -8 -28 26 -24C36 -14 36 6 28 17C4 25 -22 24 -38 12z" fill="#94634a"/><path d="M-30 12C-10 2 10 -8 32 -12" fill="none" stroke="#6d4230" stroke-width="3"/>'; },
+    navane: function () { return '<path d="M-44 20C-40 -14 -20 -34 0 -34S40 -14 44 20C30 34 -30 34 -44 20z" fill="#f3dc8c" stroke="#d1b45c" stroke-width="2.5"/>' + dots([[-20, 6], [-8, -12], [8, -18], [18, -2], [2, 4], [-28, 18], [-6, 20], [14, 17], [30, 14]], 4, "#d9b84e"); },
+    chapati: function () { return disc("#b98a55", "#e3bd85", "#b57d45"); },
+    akkirotti: function () { return disc("#cfc8b8", "#fbf8ee", "#6f9a55"); },
+    idli: function () { return [[-17, -14], [18, -8], [0, 17]].map(function (p) { return '<ellipse cx="' + p[0] + '" cy="' + (p[1] + 4) + '" rx="25" ry="20" fill="#c9c3b4"/><ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="25" ry="19" fill="#fffdf6" stroke="#b5ad9a" stroke-width="2.5"/>'; }).join(""); },
+    toor: function () { return bowl("#e0a92e", "#f2cf6e", 5); },
+    moong: function () { return bowl("#4d6b2c", "#8aac52", 6); },
+    cowpea: function () { return bowl("#a98258", "#ecd9b6", 7); },
+    avare: function () { return bowl("#7f9a48", "#cfe09a", 8); },
+    peanut: function () { return bowl("#8a5a34", "#d9a878", 8); },
+    spinach: function () { return leaf(-20, 6, -38, "#2f7a35", "#a9d59b") + leaf(20, 6, 38, "#3f8a3f", "#a9d59b") + leaf(0, -4, 0, "#246029", "#a9d59b"); },
+    nugge: function () {
+      return '<path d="M0 42V-32M0 22L-28 6M0 22L28 6M0 0L-26 -16M0 0L26 -16" stroke="#6f8a3a" stroke-width="3.5" stroke-linecap="round"/>' +
+        [[-30, 4], [30, 4], [-16, 12], [16, 12], [-28, -18], [28, -18], [-14, -9], [14, -9], [0, -36], [-10, -24], [10, -24]].map(function (p) { return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="9" ry="8" fill="#4f9440"/>'; }).join("");
+    },
+    methi: function () {
+      return [[-20, -8], [20, -8], [0, 16]].map(function (p) {
+        return '<path d="M' + p[0] + " " + p[1] + 'L0 42" stroke="#7aa35a" stroke-width="3.5"/><g fill="#5aa048"><ellipse cx="' + (p[0] - 9) + '" cy="' + p[1] + '" rx="10" ry="8"/><ellipse cx="' + (p[0] + 9) + '" cy="' + p[1] + '" rx="10" ry="8"/><ellipse cx="' + p[0] + '" cy="' + (p[1] - 12) + '" rx="8" ry="10"/></g>';
+      }).join("");
+    },
+    capsicum: function () { return '<path d="M0 -20C-20 -36 -44 -18 -36 12C-32 34 -14 42 0 32C14 42 32 34 36 12C44 -18 20 -36 0 -20z" fill="#3f8a3f"/><path d="M-14 -20C-22 0 -18 20 -10 30M14 -20C22 0 18 20 10 30" fill="none" stroke="#2c6330" stroke-width="3"/><path d="M0 -20C0 -32 4 -38 12 -42" fill="none" stroke="#2c6330" stroke-width="7" stroke-linecap="round"/>'; },
+    carrot: function () { return '<path d="M-6 -20C10 -26 24 -14 20 0C8 22 -14 38 -32 42C-32 22 -22 -6 -6 -20z" fill="#e07b28"/><path d="M-14 2l10 6M-22 18l9 5M0 -10l10 7" stroke="#b85c14" stroke-width="3" stroke-linecap="round"/><path d="M12 -18L18 -44M14 -18L34 -38M16 -16L42 -24" stroke="#3f8a3f" stroke-width="6" stroke-linecap="round"/>'; },
+    beetroot: function () { return '<path d="M0 -14C28 -18 38 4 26 22C16 34 6 32 0 46C-6 32 -16 34 -26 22C-38 4 -28 -18 0 -14z" fill="#8c2f4c"/><path d="M-14 4C-10 14 -8 18 0 22" fill="none" stroke="#c46a86" stroke-width="4" stroke-linecap="round"/><path d="M0 -14V-42M-3 -14L-20 -36M3 -14L20 -36" stroke="#5a8a3a" stroke-width="6" stroke-linecap="round"/>'; },
+    pumpkin: function () { return '<ellipse cy="6" rx="42" ry="32" fill="#d9822b"/><ellipse cy="6" rx="26" ry="32" fill="#e89a45"/><ellipse cy="6" rx="10" ry="32" fill="#f0ae60"/><path d="M0 -26C0 -34 4 -38 10 -42" fill="none" stroke="#5a7a34" stroke-width="8" stroke-linecap="round"/>'; },
+    brinjal: function () { return '<path d="M6 -20C30 -14 40 12 24 32C8 46 -20 40 -28 20C-32 2 -14 -10 6 -20z" fill="#5b2a66"/><path d="M-18 14C-16 2 -8 -4 0 -6" fill="none" stroke="#9a6aa6" stroke-width="4" stroke-linecap="round"/><path d="M-8 -14C0 -30 18 -28 24 -8C14 -12 4 -14 -8 -14z" fill="#5a8a3a"/><path d="M10 -26L16 -42" stroke="#5a8a3a" stroke-width="7" stroke-linecap="round"/>'; },
+    orange: function () { return slice(0, 0, 37, "#e07b1c", "#f6a94a", "#fdebcf"); },
+    papaya: function () { return '<path d="M0 -44C20 -36 34 -8 28 16C22 38 -22 38 -28 16C-34 -8 -20 -36 0 -44z" fill="#c9922c"/><path d="M0 -37C16 -30 28 -6 23 14C18 32 -18 32 -23 14C-28 -6 -16 -30 0 -37z" fill="#ee8644"/><ellipse cy="6" rx="10" ry="18" fill="#c9602a"/>' + dots([[-3, -4], [4, 0], [-3, 8], [4, 13], [-1, 19]], 3, "#2b1c14"); },
+    mango: function () { return '<path d="M-6 -30C22 -36 42 -8 32 16C22 38 -14 42 -30 22C-42 2 -30 -24 -6 -30z" fill="#6a9a3a"/><path d="M-22 10C-24 -4 -16 -16 -4 -20" fill="none" stroke="#b4d27c" stroke-width="5" stroke-linecap="round"/><path d="M-6 -30L-10 -42" stroke="#6b4a2a" stroke-width="6" stroke-linecap="round"/>'; },
+    banana: function () { return '<path d="M-38 -14C-26 20 10 34 38 12C42 8 38 2 32 4C10 12 -14 2 -26 -24C-30 -32 -42 -26 -38 -14z" fill="#f0cc3a"/><path d="M-32 -12C-20 14 10 26 34 9" fill="none" stroke="#c9a21c" stroke-width="3"/><path d="M-34 -24L-36 -34" stroke="#7a5a1c" stroke-width="7" stroke-linecap="round"/>'; },
     drop: function () { return '<path d="M0 -44C-20 -14 -34 0 -34 16a34 30 0 0 0 68 0C34 0 20 -14 0 -44z" fill="#a3211d"/><path d="M-19 16a19 17 0 0 0 13 16" fill="none" stroke="#f0a08f" stroke-width="6" stroke-linecap="round"/>'; }
   };
   function icon(name) {
@@ -190,6 +225,24 @@
         }).join("") + "</div></li>";
     }).join("");
 
+    ["wifsWhy", "wifsHow"].forEach(function (id) {
+      $(id).innerHTML = S.school[id].map(function (w) { return "<li>" + tx(w) + "</li>"; }).join("");
+    });
+
+    $("careParts").innerHTML = S.care.parts.map(function (p) {
+      return "<div><h3>" + tx(p.title) + "</h3><ul>" + p.items.map(function (i) { return "<li>" + tx(i) + "</li>"; }).join("") + "</ul></div>";
+    }).join("");
+
+    var openRecipes = Array.prototype.map.call($("recipeList").children, function (d) { return d.open; });
+    $("recipeList").innerHTML = S.recipes.list.map(function (r, i) {
+      return "<details" + (openRecipes[i] ? " open" : "") + "><summary>" + icon(r.art) + "<span>" + tx(r) + "</span></summary><h4>" + tx(S.recipes.need) + "</h4><p>" + tx(r.need) +
+        "</p><h4>" + tx(S.recipes.steps) + "</h4><ol>" + r.steps.map(function (s) { return "<li>" + tx(s) + "</li>"; }).join("") + "</ol></details>";
+    }).join("");
+
+    $("helpPlaces").innerHTML = S.help.places.map(function (p) { return "<li><h3>" + tx(p.title) + "</h3><p>" + tx(p.text) + "</p></li>"; }).join("");
+    $("helpPhones").innerHTML = S.help.phones.map(function (p) { return '<li><a href="tel:' + p.number + '"><b>' + p.number + "</b> " + tx(p) + "</a></li>"; }).join("");
+    $("helpAsk").innerHTML = S.help.ask.map(function (q) { return "<li>" + tx(q) + "</li>"; }).join("");
+
     var a = S.about;
     $("aboutList").innerHTML = [
       [a.teamLabel, S.settings.team.map(esc).join("<br>")],
@@ -208,19 +261,44 @@
     return group.items.filter(function (i) { return i.id === plate[group.id]; })[0];
   }
   function renderPlateForm() {
-    $("plateForm").innerHTML = S.plate.groups.map(function (g) {
-      return "<fieldset><legend>" + tx(g) + '</legend><div class="opts">' + g.items.map(function (i) {
-        return '<label class="opt"><input type="radio" name="' + g.id + '" value="' + i.id + '"' + (plate[g.id] === i.id ? " checked" : "") + "><span>" + icon(i.id) + tx(i) + "</span></label>";
-      }).join("") + "</div></fieldset>";
+    var groups = S.plate.groups;
+    $("plateForm").innerHTML = '<div class="steps">' + groups.map(function (g, i) {
+      return '<button type="button" data-step="' + i + '">' + tx(g) + "<small></small></button>";
+    }).join("") + "</div>" + groups.map(function (g, i) {
+      var next = groups[i + 1];
+      return "<fieldset hidden><legend>" + tx(g) + '</legend><div class="opts">' + g.items.map(function (item) {
+        return '<label class="opt"><input type="radio" name="' + g.id + '" value="' + item.id + '"' + (plate[g.id] === item.id ? " checked" : "") + "><span>" + icon(item.id) + tx(item) + "</span></label>";
+      }).join("") + "</div>" + (next ? '<button type="button" class="btn btn-main next-group" data-step="' + (i + 1) + '">' + tx(S.plate.nextGroup) + " " + tx(next) + "</button>" : "") + "</fieldset>";
     }).join("");
+    showStep();
+  }
+  function showStep() {      // one food group at a time
+    each("#plateForm fieldset", function (f, i) { f.hidden = i !== plateStep; });
+    each("#plateForm .steps button", function (b, i) {
+      var item = chosenItem(S.plate.groups[i]);
+      b.lastChild.textContent = item ? t(item) : "";
+      if (i === plateStep) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+    });
+  }
+  function onStepClick(e) {
+    var b = e.target.closest("[data-step]");
+    if (!b) return;
+    plateStep = Number(b.getAttribute("data-step"));
+    showStep();
+    document.querySelectorAll("#plateForm .steps button")[plateStep].focus({ preventScroll: true });
   }
   function renderPlate(lastGroup) {
-    var p = S.plate, picked = [], missing = [], tags = {};
+    var p = S.plate, picked = [], missing = [], tags = {}, notes = "";
     p.groups.forEach(function (g) {
       var item = chosenItem(g);
-      if (item) { picked.push(t(item)); if (item.tag) tags[item.tag] = t(item); }
-      else missing.push(t(g));
+      if (item) {
+        picked.push(t(item));
+        if (item.tag) tags[item.tag] = t(item);
+        if (item.note) notes += "<li><strong>" + tx(item) + ":</strong> " + tx(item.note) + "</li>";
+      } else missing.push(t(g));
     });
+    $("plateNotes").innerHTML = notes ? "<h3>" + tx(p.notesTitle) + "</h3><ul>" + notes + "</ul>" : "";
+    showStep();
     $("plateArt").innerHTML = plateSvg(plate, picked.length ? t(p.onPlate) + " " + picked.join(", ") : t(p.empty), lastGroup);
 
     var html = "";
@@ -318,12 +396,14 @@
   /* --------------------------- Ration guide -------------------------- */
   function renderMeals() {
     var r = S.ration, any = r.have.some(function (h) { return have[h.id]; });
-    var found = r.meals.filter(function (m) { return m.needs.every(function (n) { return have[n]; }); }).slice(0, 5);
+    var found = r.meals.filter(function (m) { return m.needs.every(function (n) { return have[n]; }); });
+    var fresh = found.filter(function (m) { return m.needs.indexOf(lastHave) >= 0; });
+    found = fresh.concat(found.filter(function (m) { return fresh.indexOf(m) < 0; })).slice(0, 6);
     $("meals").innerHTML = found.map(function (m) {
       return "<li>" + icon(m.art) + "<div><h3>" + tx(m.title) + "</h3><p>" + tx(m.text) + "</p></div></li>";
     }).join("");
     each("#have button", function (b) { b.setAttribute("aria-pressed", String(!!have[b.getAttribute("data-have")])); });
-    $("mealTip").textContent = t(!any ? r.haveNone : !found.length ? r.noMeal : have.lemon ? r.withLemon : r.noLemon);
+    $("mealTip").textContent = t(!any ? r.haveNone : !found.length ? r.noMeal : have.lemon ? r.withLemon : have.tomato || have.amla ? r.withVitc : r.noLemon);
   }
 
   /* ------------------ Game: with the meal, or later? ------------------ */
@@ -377,13 +457,107 @@
     }).join("");
   }
 
-  /* ---------------------------- Class timer --------------------------- */
-  function timeLeft() { return timer.paused ? timer.left : Math.max(0, timer.end - Date.now()); }
+  /* ------------------------- Self-running class ------------------------- */
+  // The lesson script is S.school.cues in content.js. timer.t = seconds spent in the current part.
+  var DO = {
+    film: function () { film.time = 0; playFilm(); },
+    slide: function (cue, part) { $("ironSlider").value = 1 + Math.round(9 * Math.min(1, part * 1.25)); renderIron(); },
+    vote: function (cue) { plateStep = cue.group; showStep(); },
+    pick: function (cue) { if (!plate[S.plate.groups[cue.group].id]) DO.force(cue); },   // keeps the class's own choice
+    force: function (cue) {
+      var id = S.plate.groups[cue.group].id;
+      plate[id] = cue.item; plateStep = cue.group;
+      renderPlateForm(); renderPlate(id);
+    },
+    ask: function (cue) { quiz = { index: cue.question, picked: null, score: 0, done: false }; renderQuiz(); },
+    answer: function (cue) { if (quiz.picked === null) { quiz.picked = S.quiz.questions[cue.question].answer; renderQuiz(); } }
+  };
+  function partLength() { return S.school.plan[timer.step].min * 60; }
+  function cueNow() {
+    var list = S.school.cues[timer.step], start = 0;
+    for (var i = 0; i < list.length - 1 && timer.t >= start + list[i].sec; i++) start += list[i].sec;
+    return { cue: list[i], index: i, start: start };
+  }
+  function cueText(cue) {
+    if (cue.run === "ask") return t(S.school.handsUp);
+    if (cue.run === "answer") return t(S.quiz.questions[cue.question].why);
+    return t(cue);
+  }
+  function sayCue(cue) {
+    var voice = voiceFor(lang);
+    if (!voice || !film.sound || cue.run === "film") return;
+    speech.cancel();
+    var q = cue.run === "ask" ? S.quiz.questions[cue.question] : null;
+    (q ? [t(q.q)].concat(q.options.map(t)) : [cueText(cue)]).forEach(function (line) {
+      speech.speak(utter(line));
+    });
+  }
+  function clearSpot() { each(".spot", function (el) { el.classList.remove("spot"); }); }
+  function runCue() {
+    var now = cueNow(), cue = now.cue, part = (timer.t - now.start) / cue.sec, fresh = timer.cue !== now.index;
+    if (fresh) timer.cue = now.index;
+    if (cue.run && (fresh || cue.run === "slide")) DO[cue.run](cue, part);
+    if (fresh) { renderTimer(); sayCue(cue); }
+    var found = document.querySelectorAll(cue.at), n = cue.each ? Math.min(found.length - 1, Math.floor(part * found.length)) : 0;
+    var el = found[n], key = now.index + "-" + n;
+    if (!el.classList.contains("spot")) { clearSpot(); el.classList.add("spot"); }
+    if (timer.spot !== key) {
+      timer.spot = key;
+      document.documentElement.style.scrollPaddingBottom = $("timer").offsetHeight + "px";
+      var room = window.innerHeight - $("timer").offsetHeight - 80;
+      el.scrollIntoView({ block: el.offsetHeight > room ? "start" : "center" });
+    }
+  }
   function startStep(step) {
-    var ms = S.school.plan[step].min * 60000;
-    timer = { step: step, left: ms, end: Date.now() + ms, paused: false };
+    pauseFilm();
+    stopSpeaking();
+    if (step === 2) { plate = {}; plateStep = 0; renderPlateForm(); renderPlate(); }
+    timer = { step: step, t: 0, cue: -1, spot: "", last: performance.now(), paused: false, done: false };
     renderTimer();
-    $(S.school.plan[step].link).scrollIntoView();
+    runCue();
+    keepAwake();
+  }
+  function tickClass() {
+    if (!timer || timer.paused || timer.done) return;
+    var now = performance.now(), step = Math.min((now - timer.last) / 1000, 2), at = cueNow();
+    timer.last = now;
+    if (at.cue.run === "film" && film.playing && timer.t + step >= at.start + at.cue.sec) { renderTimer(); return; }   // let the film finish
+    timer.t += step;
+    if (timer.t >= partLength()) {
+      if (timer.step < S.school.plan.length - 1) startStep(timer.step + 1);
+      else { timer.t = partLength(); timer.done = true; clearSpot(); renderTimer(); }
+      return;
+    }
+    runCue();
+    renderTimer();
+  }
+  function pauseClass(stop) {
+    if (!timer || timer.done || timer.paused === stop) return;
+    timer.paused = stop;
+    timer.last = performance.now();
+    var cue = cueNow().cue;
+    if (stop) { if (cue.run === "film") pauseFilm(); if (speech) speech.cancel(); }
+    else { if (cue.run === "film" && film.time < filmTotal()) playFilm(); timer.spot = ""; runCue(); keepAwake(); }
+    renderTimer();
+  }
+  function endClass() {
+    timer = null;
+    pauseFilm(); stopSpeaking(); clearSpot();
+    document.documentElement.style.scrollPaddingBottom = "";
+    quiz = { index: 0, picked: null, score: 0, done: false };
+    renderQuiz(); renderTimer(); keepAwake();
+    $("startClass").focus();
+  }
+  // Stops the screen from turning off during the class, on browsers that allow it.
+  var awake = null;
+  function keepAwake() {
+    if (!timer) { if (awake) awake.release(); awake = null; return; }
+    if (awake || !navigator.wakeLock) return;
+    navigator.wakeLock.request("screen").then(function (lock) {
+      awake = lock;
+      lock.addEventListener("release", function () { awake = null; });
+      if (!timer) lock.release();
+    }).catch(function () { /* not allowed, for example on low battery */ });
   }
   function setText(id, text) { if ($(id).textContent !== text) $(id).textContent = text; }
   function renderTimer() {
@@ -391,30 +565,62 @@
     document.body.classList.toggle("has-timer", !!timer);
     each("#lesson li", function (li, i) { li.classList.toggle("now", !!timer && timer.step === i); });
     if (!timer) return;
-    var s = S.school, sec = Math.ceil(timeLeft() / 1000), last = timer.step === s.plan.length - 1;
-    var name = (timer.step + 1) + "/" + s.plan.length + " " + t(s.plan[timer.step].title);
+    var s = S.school, sec = Math.ceil(partLength() - timer.t), total = 0, spent = timer.t;
+    s.plan.forEach(function (p, i) { total += p.min * 60; if (i < timer.step) spent += p.min * 60; });
     $("timer").setAttribute("aria-label", t(s.timerLabel));
-    $("timer").classList.toggle("over", sec === 0);
+    $("timerBar").style.width = spent / total * 100 + "%";
     setText("timerClock", Math.floor(sec / 60) + ":" + ("0" + sec % 60).slice(-2));
-    setText("timerText", sec === 0 ? t(s.timeUp) : name);
+    setText("timerText", (timer.step + 1) + "/" + s.plan.length + " " + t(s.plan[timer.step].title));
+    setText("timerCue", timer.done ? t(s.finished) : cueText(cueNow().cue));
     setText("timerPause", t(timer.paused ? s.resume : s.pause));
     setText("timerNext", t(s.nextPart));
-    $("timerPause").hidden = sec === 0;
-    $("timerNext").hidden = last;
+    setText("timerSound", t(film.sound ? S.film.soundOn : S.film.soundOff));
+    $("timerPause").hidden = timer.done;
+    $("timerNext").hidden = timer.step === s.plan.length - 1;
+    $("timerSound").hidden = timer.done || !voiceFor(lang);
   }
 
   /* ----------------------------- Read aloud --------------------------- */
   // Shown only when the phone or computer has a voice for the current language.
   var speech = window.speechSynthesis, speaking = null;
+  // Best voice first: Microsoft Mark (chosen by the team for English), then female before male, natural before robotic, Indian accent before others.
+  // Browsers do not say if a voice is male or female, so known names are used.
+  var FEMALE = /female|sapna|neerja|heera|kalpana|swara|veena|isha|aditi|raveena|kajal|zira|aria|jenny|michelle|\bana\b|emma|\bava\b|sonia|libby|natasha|hazel|susan|linda|catherine|samantha|karen|moira|tessa|fiona|soumya/i;
+  var MALE = /\bmale\b|gagan|prabhat|ravi|hemant|madhur|rishi|aarav|david|mark|guy|george|james|richard|ryan|william|daniel|\balex\b|fred|thomas|christopher|\beric\b|roger|steffan|andrew|brian|sean|liam|connor|mitchell/i;
+  var myVoice = {};                                // voice picked by the teacher, for each language
+  try { myVoice = JSON.parse(localStorage.getItem("anaemia-voice")) || {}; } catch (e) { /* storage not allowed */ }
+  function voiceScore(v) {
+    return (/^Microsoft Mark\b/.test(v.name) ? 40 : 0) + (FEMALE.test(v.name) ? 8 : MALE.test(v.name) ? -8 : 0) + (/natural|neural|enhanced|premium/i.test(v.name) ? 5 : 0) +
+      (/google/i.test(v.name) ? 2 : 0) + (/in$/i.test(v.lang) ? 3 : 0);
+  }
+  function voicesFor(code) {
+    if (!speech || !window.SpeechSynthesisUtterance) return [];
+    return speech.getVoices().filter(function (v) {
+      return v.lang && v.lang.toLowerCase().indexOf(code) === 0 && (v.localService || navigator.onLine !== false);   // online voices need internet
+    }).sort(function (a, b) { return voiceScore(b) - voiceScore(a); });
+  }
   function voiceFor(code) {
-    if (!speech || !window.SpeechSynthesisUtterance) return null;
-    var found = speech.getVoices().filter(function (v) { return v.lang.toLowerCase().indexOf(code) === 0; });
-    return found.filter(function (v) { return /in$/i.test(v.lang); })[0] || found[0] || null;
+    var list = voicesFor(code);
+    return list.filter(function (v) { return v.name === myVoice[code]; })[0] || list[0] || null;
+  }
+  function utter(text) {
+    var voice = voiceFor(lang), u = new SpeechSynthesisUtterance(text);
+    u.voice = voice; u.lang = voice.lang;
+    u.rate = /natural|neural/i.test(voice.name) ? 1 : 0.92;
+    return u;
+  }
+  function renderVoices() {
+    var list = voicesFor(lang), now = voiceFor(lang), s = S.school;
+    $("voiceRow").hidden = !list.length;
+    $("voicePick").innerHTML = list.map(function (v) {
+      return '<option value="' + esc(v.name) + '"' + (v === now ? " selected" : "") + ">" + esc(v.name.replace(/^Microsoft | Online| - .*$/g, "")) + " (" + esc(v.lang) + ")</option>";
+    }).join("");
+    setText("voiceHelp", t(list.length ? s.voiceHelp : s.voiceNone));
   }
   function stopSpeaking() { if (speech) speech.cancel(); speaking = null; renderListen(); }
   function renderListen() {
     var canSpeak = !!voiceFor(lang);
-    ["what", "signs", "foods", "ration"].forEach(function (id) {
+    ["what", "signs", "care", "foods", "ration", "help"].forEach(function (id) {
       var b = $("listen-" + id);
       if (!b) {
         b = document.createElement("button");
@@ -427,20 +633,168 @@
     });
   }
   function speak(id) {
+    pauseFilm();
     stopSpeaking();
-    var voice = voiceFor(lang), lines = [];
+    var lines = [];
     each("#" + id + " h2, #" + id + " h3, #" + id + " p, #" + id + " li", function (el) {
-      if (el.querySelector("h3, p") || el.closest(".flow") || el.classList.contains("small")) return;
+      if (el.querySelector("h3, p") || el.closest(".flow, details") || el.classList.contains("small")) return;
       if (el.textContent.trim()) lines.push(el.textContent.trim());
     });
     speaking = id;
     lines.forEach(function (line, i) {             // short pieces: long ones stop early in Chrome
-      var u = new SpeechSynthesisUtterance(line);
-      u.voice = voice; u.lang = voice.lang; u.rate = 0.9;
+      var u = utter(line);
       if (i === lines.length - 1) u.onend = function () { if (speaking === id) { speaking = null; renderListen(); } };
       speech.speak(u);
     });
     renderListen();
+  }
+
+  /* ---------------------------- Learn more --------------------------- */
+  function renderMore() {
+    each("[data-more]", function (box) {
+      var open = Array.prototype.map.call(box.children, function (d) { return d.open; });
+      box.innerHTML = S.more[box.getAttribute("data-more")].map(function (m, i) {
+        return "<details" + (open[i] ? " open" : "") + "><summary>" + tx(m.q) + "</summary><p>" + tx(m.a) + "</p></details>";
+      }).join("");
+    });
+  }
+
+  /* ---------------------------- Short film ---------------------------- */
+  // An animation drawn with SVG, so it is tiny, works offline and has captions in both languages.
+  // Every moving part has a delay "--d". Seeking shifts all delays together with "--seek".
+  var film = { time: 0, playing: false, scene: -1, last: 0, held: 0, sound: true };
+  var SMILE = '<path d="M41 65q9 8 18 0"/>', SLEEPY = '<path d="M35 53q5 4 10 0M55 53q5 4 10 0"/>';
+
+  function put(x, y, size, inner) { return '<g transform="translate(' + x + " " + y + ") scale(" + size + ')">' + inner + "</g>"; }
+  function move(kind, delay, inner) { return '<g class="f-' + kind + '" style="--d:' + delay + 's">' + inner + "</g>"; }
+  function person(x, y, size, eyes, mouth, clothes, braids) {
+    return put(x, y, size, '<path d="M8 150c0-44 16-66 42-66s42 22 42 66z" fill="' + clothes + '"/>' +
+      (braids ? '<path d="M22 50v40M78 50v40" stroke="#2b1c14" stroke-width="10" stroke-linecap="round"/><path d="M15 90l14 8M29 90l-14 8M71 90l14 8M85 90l-14 8" stroke="#a3211d" stroke-width="5" stroke-linecap="round"/>' : "") +
+      face(eyes, mouth, ""));
+  }
+  function room(wall, floor) { return '<rect width="640" height="360" fill="' + wall + '"/><rect y="280" width="640" height="80" fill="' + floor + '"/>'; }
+  function tick(x, y) { return put(x, y, 1, '<circle r="24" fill="#2c6330"/><path d="M-11 1l8 9 15 -18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'); }
+  function bigPlate(x, y) { return put(x, y, 1, '<circle r="140" fill="#aab2b0"/><circle r="135" fill="#eef1ef"/><circle r="118" fill="#d9dfdd"/>'); }
+  function bloodStream(list, color, oxygen, slow) {
+    var cells = list.map(function (p) {
+      var o = [[-30, -18], [30, -16], [2, 34]].slice(0, oxygen).map(function (d) { return '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="9" fill="#2f6f8a" stroke="#fff" stroke-width="2"/>'; }).join("");
+      return put(p[0], p[1], 1, '<ellipse rx="30" ry="25" fill="' + color + '"/><ellipse rx="13" ry="10" fill="#000" fill-opacity=".2"/>' + o);
+    }).join("");
+    return '<rect width="640" height="360" fill="#d9786a"/><rect y="50" width="640" height="260" fill="#f6dcd0"/><g class="f-stream' + (slow ? " slow" : "") + '">' + cells + put(-640, 0, 1, cells) + "</g>";
+  }
+  var FILM_ART = [
+    function () {   // classroom
+      return room("#cfe3e6", "#c9a27c") + '<rect x="170" y="36" width="300" height="130" rx="6" fill="#2c5a3a" stroke="#7b4a35" stroke-width="8"/>' +
+        '<path d="M205 76h120M205 104h190M205 132h90" stroke="#e9f0df" stroke-width="5" stroke-linecap="round" stroke-opacity=".8"/>' +
+        person(60, 130, 1.25, OPEN_EYES, SMILE, "#2f6f8a") + move("nod", 0, person(255, 120, 1.4, SLEEPY, '<path d="M44 67h12"/>', "#2f6f8a", true)) + person(460, 130, 1.25, OPEN_EYES, SMILE, "#2f6f8a") +
+        '<rect x="30" y="282" width="580" height="24" rx="4" fill="#7b4a35"/><rect x="50" y="306" width="540" height="54" fill="#5e3526"/>' +
+        [0, 1, 2].map(function (i) { return move("rise", 1 + i * 1.2, put(392 + i * 22, 150 - i * 30, 1 + i * 0.25, '<path d="M0 0h16l-16 20h16" fill="none" stroke="#f8e27a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>')); }).join("");
+    },
+    function () { return bloodStream([[60, 110], [150, 230], [240, 120], [330, 240], [420, 115], [510, 235], [590, 125]], "#a3211d", 3); },
+    function () {
+      return bloodStream([[70, 110], [270, 225], [480, 120]], "#d98a7c", 1, true) + move("in", 2, '<circle cx="540" cy="262" r="92" fill="#fff"/>' + person(475, 178, 1.3, SLEEPY, SAD, "#2f6f8a", true));
+    },
+    function () {   // health centre
+      return room("#e6eff0", "#b9c4bd") + '<rect x="235" y="28" width="170" height="56" rx="8" fill="#fff" stroke="#2c6330" stroke-width="5"/><text x="320" y="68" text-anchor="middle" font-size="34" font-weight="700" fill="#2c6330">PHC</text>' +
+        person(70, 140, 1.45, OPEN_EYES, '<path d="M44 67h12"/>', "#2f6f8a", true) + move("left", 0.5, person(425, 125, 1.55, OPEN_EYES, SMILE, "#ffffff")) +
+        move("pop", 2.5, put(320, 215, 1, '<path d="M-22 -80h44M-16 -78V44a16 16 0 0 0 32 0V-78" fill="#fff" stroke="#4a2a1b" stroke-width="5" stroke-linecap="round"/><path d="M-13 -10V44a13 13 0 0 0 26 0V-10z" fill="#a3211d"/>')) +
+        move("pop", 4.5, tick(372, 160));
+    },
+    function () {   // food
+      return room("#f4e6d4", "#c9a27c") + bigPlate(320, 185) + move("pop", 0.8, put(262, 205, 1.25, ART.ragi())) + move("pop", 2.6, put(352, 125, 1.05, ART.horsegram())) + move("pop", 4.4, put(378, 232, 1.15, ART.amaranth())) +
+        person(20, 150, 1.25, OPEN_EYES, SMILE, "#2f6f8a", true) + person(495, 145, 1.3, OPEN_EYES, SMILE, "#8c2f4c");
+    },
+    function () {   // lemon now, tea later
+      return room("#f4e6d4", "#c9a27c") + bigPlate(210, 185) + put(155, 205, 1.2, ART.ragi()) + put(238, 118, 1, ART.horsegram()) + put(262, 232, 1.1, ART.amaranth()) +
+        move("pop", 0.8, put(395, 110, 1.15, ART.lemon())) + move("pop", 2.2, tick(440, 66)) +
+        move("away", 4.2, put(410, 255, 1.2, ART.tea())) +
+        move("in", 5.2, put(560, 150, 1, '<circle r="46" fill="#fff" stroke="#4a2a1b" stroke-width="6"/><path d="M0 -26V0l18 12" fill="none" stroke="#a3211d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'));
+    },
+    function () {   // tablets through school
+      return room("#cfe3e6", "#c9a27c") + person(90, 105, 1.7, OPEN_EYES, SMILE, "#8c2f4c") + person(405, 140, 1.45, OPEN_EYES, SMILE, "#2f6f8a", true) +
+        move("pop", 1.2, put(325, 190, 1, '<rect x="-48" y="-32" width="96" height="64" rx="10" fill="#dfe5e3" stroke="#7d8785" stroke-width="4"/>' + [-26, 0, 26].map(function (x) { return '<circle cx="' + x + '" cy="-12" r="9" fill="#a3211d"/><circle cx="' + x + '" cy="13" r="9" fill="#a3211d"/>'; }).join(""))) +
+        move("pop", 3, tick(325, 118));
+    },
+    function () {   // ending
+      return room("#cfe3e6", "#8fb06f") + person(60, 150, 1.35, OPEN_EYES, SMILE, "#8c2f4c") + move("nod", 0, person(250, 125, 1.55, OPEN_EYES, SMILE, "#2f6f8a", true)) + person(445, 150, 1.35, OPEN_EYES, SMILE, "#2f6f8a") +
+        move("pop", 0.6, put(140, 80, 0.9, ART.lemon())) + move("pop", 1.4, put(320, 66, 0.95, ART.drop())) + move("pop", 2.2, put(500, 80, 0.9, ART.amaranth()));
+    }
+  ];
+
+  function filmTotal() { return S.film.scenes.reduce(function (sum, s) { return sum + s.sec; }, 0); }
+  function sceneAt(time) {
+    var start = 0, list = S.film.scenes;
+    for (var i = 0; i < list.length; i++) {
+      if (time < start + list[i].sec || i === list.length - 1) return { index: i, start: start, end: start + list[i].sec };
+      start += list[i].sec;
+    }
+  }
+  function clock(sec) { sec = Math.floor(sec); return Math.floor(sec / 60) + ":" + ("0" + sec % 60).slice(-2); }
+  function drawScene() {
+    var at = sceneAt(film.time), cover = film.time === 0 && !film.playing;
+    film.scene = at.index;
+    film.held = 0;
+    $("filmStage").style.setProperty("--seek", (cover ? 4 : film.time - at.start) + "s");
+    $("filmStage").innerHTML = '<svg viewBox="0 0 640 360" aria-hidden="true">' + FILM_ART[at.index]() + "</svg>";
+    $("filmCaption").textContent = t(S.film.scenes[at.index]);
+  }
+  function sayScene() {
+    if (!speech) return;
+    speech.cancel();
+    var voice = voiceFor(lang);
+    if (!film.playing || !film.sound || !voice) return;
+    speech.speak(utter(t(S.film.scenes[film.scene])));
+  }
+  function renderFilmControls() {
+    var f = S.film, total = filmTotal(), ended = film.time >= total;
+    $("film-box").classList.toggle("paused", !film.playing);
+    $("filmBig").hidden = film.playing;
+    $("filmBig").setAttribute("aria-label", t(ended ? f.replay : f.play));
+    setText("filmPlay", t(film.playing ? f.pause : ended ? f.replay : f.play));
+    setText("filmSound", t(film.sound ? f.soundOn : f.soundOff));
+    $("filmSound").hidden = !voiceFor(lang);
+    $("filmFull").hidden = !document.fullscreenEnabled;
+    $("filmSeek").max = total;
+    $("filmSeek").value = film.time;
+    $("filmSeek").setAttribute("aria-valuetext", clock(film.time) + " / " + clock(total));
+    setText("filmTime", clock(film.time) + " / " + clock(total));
+  }
+  function filmLoop(now) {
+    if (!film.playing) return;
+    var step = Math.min((now - film.last) / 1000, 1), at = sceneAt(film.time), total = filmTotal();
+    film.last = now;
+    if (film.time + step >= at.end && film.sound && speech && speech.speaking && film.held < 6) film.held += step; // let the voice finish
+    else film.time = Math.min(film.time + step, total);
+    if (film.time >= total) { film.playing = false; renderFilmControls(); return; }
+    if (sceneAt(film.time).index !== film.scene) { drawScene(); sayScene(); }
+    renderFilmControls();
+    requestAnimationFrame(filmLoop);
+  }
+  function playFilm() {
+    stopSpeaking();
+    if (film.time >= filmTotal()) film.time = 0;
+    film.playing = true;
+    film.last = performance.now();
+    drawScene(); sayScene(); renderFilmControls();
+    requestAnimationFrame(filmLoop);
+  }
+  function pauseFilm() {
+    if (!film.playing) return;
+    film.playing = false;
+    if (speech) speech.cancel();
+    renderFilmControls();
+  }
+  function toggleFilm() { if (film.playing) pauseFilm(); else playFilm(); }
+  function startFilm() {
+    $("filmBig").addEventListener("click", function () { playFilm(); $("filmPlay").focus({ preventScroll: true }); });
+    $("filmStage").addEventListener("click", toggleFilm);
+    document.addEventListener("visibilitychange", function () { if (document.hidden) pauseFilm(); });
+    $("filmPlay").addEventListener("click", toggleFilm);
+    $("filmSound").addEventListener("click", function () { film.sound = !film.sound; sayScene(); renderFilmControls(); });
+    $("filmSeek").addEventListener("input", function () { film.time = Number($("filmSeek").value); drawScene(); sayScene(); renderFilmControls(); });
+    $("filmFull").addEventListener("click", function () {
+      if (document.fullscreenElement) document.exitFullscreen(); else $("film-box").requestFullscreen().catch(function () { /* not allowed here */ });
+    });
   }
 
   /* ------------------------------- Share ------------------------------ */
@@ -484,12 +838,20 @@
     renderSort();
     renderMyths();
     renderTimer();
+    renderMore();
+    renderVoices();
     stopSpeaking();
+    $("filmSeek").setAttribute("aria-label", t(S.film.seek));
+    drawScene();
+    sayScene();
+    renderFilmControls();
     $("shareBtn").hidden = !shareUrl();
     $("shareText").textContent = "";
   }
   buildVessel();
   buildPeople();
+  startFilm();
+  $("plateForm").addEventListener("click", onStepClick);
 
   $("ironSlider").addEventListener("input", renderIron);
   $("chart").addEventListener("click", function (e) {
@@ -498,7 +860,7 @@
   });
   $("have").addEventListener("click", function (e) {
     var b = e.target.closest("button");
-    if (b) { have[b.getAttribute("data-have")] = !have[b.getAttribute("data-have")]; renderMeals(); }
+    if (b) { lastHave = b.getAttribute("data-have"); have[lastHave] = !have[lastHave]; renderMeals(); }
   });
   $("sortGame").addEventListener("click", onSortClick);
   $("mythList").addEventListener("click", function (e) {
@@ -510,21 +872,32 @@
     $("myth" + i).focus({ preventScroll: true });
   });
   $("plateSurprise").addEventListener("click", function () {
+    plateStep = 0;
     S.plate.groups.forEach(function (g) { plate[g.id] = g.items[Math.floor(Math.random() * g.items.length)].id; });
     renderPlateForm();
     renderPlate();
   });
   $("startClass").addEventListener("click", function () { startStep(0); });
-  $("timerNext").addEventListener("click", function () { startStep(timer.step + 1); });
-  $("timerEnd").addEventListener("click", function () { timer = null; renderTimer(); $("startClass").focus(); });
-  $("timerPause").addEventListener("click", function () {
-    if (timer.paused) timer.end = Date.now() + timer.left; else timer.left = timeLeft();
-    timer.paused = !timer.paused;
-    renderTimer();
+  $("voicePick").addEventListener("change", function () {
+    myVoice[lang] = $("voicePick").value;
+    try { localStorage.setItem("anaemia-voice", JSON.stringify(myVoice)); } catch (e) { /* storage not allowed */ }
+    $("voiceTest").click();
   });
-  setInterval(function () { if (timer && !timer.paused) renderTimer(); }, 250);
+  $("voiceTest").addEventListener("click", function () { pauseFilm(); stopSpeaking(); speech.speak(utter(t(S.school.voiceSample))); });
+  ["online", "offline"].forEach(function (name) { window.addEventListener(name, function () { renderVoices(); renderListen(); renderFilmControls(); }); });
+  $("timerNext").addEventListener("click", function () { startStep(timer.step + 1); });
+  $("timerEnd").addEventListener("click", endClass);
+  $("timerPause").addEventListener("click", function () { pauseClass(!timer.paused); });
+  $("timerSound").addEventListener("click", function () {
+    film.sound = !film.sound;
+    if (!film.sound && speech) speech.cancel();
+    if (film.playing) sayScene(); else if (film.sound && !timer.paused) sayCue(cueNow().cue);
+    renderFilmControls(); renderTimer();
+  });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) pauseClass(true); });
+  setInterval(tickClass, 250);
   $("shareBtn").addEventListener("click", share);
-  if (speech && speech.addEventListener) speech.addEventListener("voiceschanged", renderListen);
+  if (speech && speech.addEventListener) speech.addEventListener("voiceschanged", function () { renderListen(); renderFilmControls(); renderVoices(); renderTimer(); });
   window.addEventListener("pagehide", function () { if (speech) speech.cancel(); });
 
   $("langBtn").addEventListener("click", function () { setLang(otherLang()); });
@@ -535,7 +908,7 @@
   });
   $("plateForm").addEventListener("change", function (e) { plate[e.target.name] = e.target.value; renderPlate(e.target.name); });
   $("plateForm").addEventListener("submit", function (e) { e.preventDefault(); });
-  $("plateReset").addEventListener("click", function () { plate = {}; renderPlateForm(); renderPlate(); });
+  $("plateReset").addEventListener("click", function () { plate = {}; plateStep = 0; renderPlateForm(); renderPlate(); });
   $("quizBox").addEventListener("click", onQuizClick);
 
   var waiting = false;

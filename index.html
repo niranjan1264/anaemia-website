@@ -61,6 +61,7 @@
         <p id="ironText" class="flow-text" role="status"></p>
         <p class="small" data-t="what.dots"></p>
       </div>
+      <div class="more" data-more="what"></div>
     </div></section>
 
     <section id="signs" class="tint"><div class="wrap">
@@ -75,7 +76,9 @@
       <div class="test">
         <h3 data-t="signs.testTitle"></h3>
         <p data-t="signs.test"></p>
+        <a href="#help" class="btn btn-light" data-t="help.link"></a>
       </div>
+      <div class="more" data-more="signs"></div>
     </div></section>
 
     <section id="risk"><div class="wrap">
@@ -94,6 +97,14 @@
         <p class="chart-note" data-t="risk.chartNote"></p>
         <p class="small" data-t="risk.chartSource"></p>
       </figure>
+      <div class="more" data-more="risk"></div>
+    </div></section>
+
+    <section id="care" class="rose"><div class="wrap">
+      <h2 data-t="care.title"></h2>
+      <p data-t="care.intro"></p>
+      <div id="careParts" class="care"></div>
+      <p class="care-warn"><strong data-t="care.warn"></strong></p>
     </div></section>
 
     <section id="foods" class="tint"><div class="wrap">
@@ -102,6 +113,7 @@
       <ul id="foodList" class="foods"></ul>
       <p data-t="foods.nonveg"></p>
       <p class="small" data-t="foods.source"></p>
+      <div class="more" data-more="foods"></div>
     </div></section>
 
     <section id="plate"><div class="wrap">
@@ -112,6 +124,7 @@
         <form id="plateForm"></form>
         <div class="plate-result">
           <div id="plateFeedback" role="status"></div>
+          <div id="plateNotes" class="notes"></div>
           <div class="actions">
             <button type="button" id="plateSurprise" class="btn btn-main" data-t="plate.surprise"></button>
             <button type="button" id="plateReset" class="btn btn-line" data-t="plate.reset"></button>
@@ -136,15 +149,54 @@
       <p class="aside" data-t="ration.note"></p>
     </div></section>
 
+    <section id="recipes"><div class="wrap">
+      <h2 data-t="recipes.title"></h2>
+      <p data-t="recipes.intro"></p>
+      <div id="recipeList" class="recipes"></div>
+      <p data-t="recipes.safe"></p>
+    </div></section>
+
+    <section id="film" class="tint"><div class="wrap">
+      <h2 data-t="film.title"></h2>
+      <p data-t="film.intro"></p>
+      <div id="film-box" class="film paused">
+        <div class="film-screen">
+          <div id="filmStage" class="film-stage"></div>
+          <button type="button" id="filmBig" class="film-big"></button>
+        </div>
+        <p id="filmCaption" class="film-caption"></p>
+        <div class="film-controls">
+          <input type="range" id="filmSeek" min="0" max="75" step="0.1" value="0">
+          <span id="filmTime" class="time"></span>
+          <button type="button" id="filmPlay" class="top-btn"></button>
+          <button type="button" id="filmSound" class="top-btn"></button>
+          <button type="button" id="filmFull" class="top-btn" data-t="film.full"></button>
+        </div>
+      </div>
+    </div></section>
+
     <section id="school"><div class="wrap">
       <h2 data-t="school.title"></h2>
       <p data-t="school.intro"></p>
       <button type="button" id="startClass" class="btn btn-main" data-t="school.startClass"></button>
       <p class="small hint" data-t="school.startHint"></p>
+      <div class="voice">
+        <div id="voiceRow" class="voice-row">
+          <label for="voicePick" data-t="school.voiceTitle"></label>
+          <select id="voicePick"></select>
+          <button type="button" id="voiceTest" class="btn btn-line" data-t="school.voiceTest"></button>
+        </div>
+        <p id="voiceHelp" class="small"></p>
+      </div>
       <ol id="lesson" class="lesson"></ol>
-      <div class="wifs">
+      <div class="more" data-more="school"></div>
+      <div class="wifs" id="tablets">
         <h3 data-t="school.wifsTitle"></h3>
         <p data-t="school.wifs"></p>
+        <div class="wifs-lists">
+          <div><h4 data-t="school.wifsWhyTitle"></h4><ul id="wifsWhy"></ul></div>
+          <div><h4 data-t="school.wifsHowTitle"></h4><ul id="wifsHow"></ul></div>
+        </div>
         <p><strong data-t="school.wifsRule"></strong></p>
       </div>
     </div></section>
@@ -161,6 +213,18 @@
       <ul id="mythList" class="myths"></ul>
     </div></section>
 
+    <section id="help" class="brown"><div class="wrap">
+      <h2 data-t="help.title"></h2>
+      <p data-t="help.intro"></p>
+      <ul id="helpPlaces" class="places"></ul>
+      <h3 data-t="help.phoneTitle"></h3>
+      <ul id="helpPhones" class="phones"></ul>
+      <p data-t="help.phoneNote"></p>
+      <h3 class="ask-title" data-t="help.askTitle"></h3>
+      <ul id="helpAsk" class="ticks"></ul>
+      <p class="aside" data-t="help.bring"></p>
+    </div></section>
+
     <section id="about" class="tint"><div class="wrap">
       <h2 data-t="about.title"></h2>
       <p class="disclaimer" data-t="about.disclaimer"></p>
@@ -174,11 +238,13 @@
 
   <!-- Class timer: appears after "Start the 10-minute class" is pressed -->
   <div id="timer" class="timer" role="region" hidden>
+    <span class="timer-progress"><span id="timerBar"></span></span>
     <b id="timerClock" class="clock" role="timer"></b>
-    <span id="timerText" class="timer-text" role="status"></span>
+    <span class="timer-text"><span id="timerText" class="timer-part"></span><span id="timerCue" class="timer-cue" role="status"></span></span>
     <div class="timer-btns">
       <button type="button" id="timerPause" class="top-btn"></button>
       <button type="button" id="timerNext" class="top-btn"></button>
+      <button type="button" id="timerSound" class="top-btn"></button>
       <button type="button" id="timerEnd" class="top-btn" data-t="school.endClass"></button>
     </div>
   </div>

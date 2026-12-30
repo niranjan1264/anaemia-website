@@ -61,16 +61,18 @@ title: { en: "Signs to notice", kn: "ಗಮನಿಸಬೇಕಾದ ಲಕ್ಷ
 |---|---|
 | What is anaemia? | Slider that changes the red cells and oxygen (an illustration, not a measurement) |
 | Who is at risk? | Tap a survey group to see it as 100 people |
-| Build your plate | Plate builder, "Surprise me", and the "with the meal, or later?" game |
+| Build your plate | 38 foods in four groups with a short note on each, "Surprise me", and the "with the meal, or later?" game |
+| Easy recipes | Tap a dish to open its ingredients and steps |
+| Short film | 75-second animated film with captions, for the classroom. It is drawn by the website, so there is no video file |
 | Ration shop guide | Tap what you have and see meals that use it |
-| School kit | 10-minute class timer that opens each part |
+| School kit | Self-running 10-minute class: plays the film, points to signs and foods, builds the plate, runs the quiz. Edit the steps in `cues` in `content.js` |
 | Myths and facts | Guess true or false first |
 
-The meals, game items and true/false statements are all in `content.js`.
+The foods, film captions, tap-to-open answers, meals, game items and true/false statements are all in `content.js`. The drawings for foods and film scenes are in `script.js`.
 
-The **Listen** button appears only if the phone or computer has a voice for the chosen language. Many devices have no Kannada voice until one is installed in the phone's text-to-speech settings. The **Share** button appears once the site is published.
+Spoken text uses the voices on the phone, computer or browser. For English the site uses Microsoft Mark if the device has it. Otherwise, and for Kannada, it picks a natural female voice first if there is one, and the teacher can choose another in **School kit**. Many computers have no Kannada voice: try Microsoft Edge with internet, or add Kannada in an Android phone's text-to-speech settings. Without a voice, the Listen button is hidden and the captions still show. The **Share** button appears once the site is published.
 
-No activity collects or saves answers. The site remembers only the chosen language.
+No activity collects or saves answers. The site remembers only the chosen language and voice.
 
 ## Kannada font
 
@@ -80,5 +82,7 @@ The site uses Noto Sans Kannada if the device has it (most Android phones do), o
 
 - **Ration rice:** do not write that it is fortified. The Centre temporarily discontinued rice fortification on 27 February 2026. Check the current status first.
 - **Survey figures** are all-India figures, not Karnataka figures. The 55.9% figure is for women aged 15 to 49 who are not pregnant or breastfeeding.
+- **Phone numbers (Where to get help):** call 104 and 108 yourself before sharing. The 104 line has been out of service for long periods before. The numbers are in `content.js` under `help`.
+- **Recipes:** cook each one once before you share the site.
 - **WIFS day** is normally Monday, but some places use another day. Ask the school.
 - Do not add tablet doses, treatment advice, government logos or claims of government approval.
