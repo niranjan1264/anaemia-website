@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anaemia awareness</title>
+  <meta name="description" content="Iron-deficiency anaemia awareness in Kannada and English: signs, iron-rich local foods, a plate builder and a quiz.">
+  <meta name="theme-color" content="#4a2a1b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2C10 11 6 15 6 21a10 10 0 0 0 20 0c0-6-4-10-10-19z' fill='%23a3211d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- All text comes from content.js. data-t="section.key" says which line is used. -->
+  <a class="skip" href="#main" data-t="ui.skip"></a>
+
+  <header class="top">
+    <a class="brand" href="#home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2C10 11 6 15 6 21a10 10 0 0 0 20 0c0-6-4-10-10-19z"/></svg>
+      <span data-t="ui.brand"></span>
+    </a>
+    <button type="button" id="langBtn" class="top-btn lang"></button>
+    <button type="button" id="menuBtn" class="top-btn menu-btn" aria-expanded="false" aria-controls="nav" data-t="ui.menu"></button>
+  </header>
+
+  <nav id="nav" class="nav"></nav>
+
+  <main id="main" tabindex="-1">
+    <noscript><p class="wrap">ಈ ವೆಬ್‌ಸೈಟ್‌ಗೆ JavaScript ಬೇಕು. This website needs JavaScript. Please turn it on.</p></noscript>
+
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <h1 data-t="home.title"></h1>
+        <p data-t="home.intro"></p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#ration" data-t="home.ration"></a>
+          <a class="btn btn-light" href="#school" data-t="home.school"></a>
+        </div>
+      </div>
+      <div id="heroArt" class="hero-art"></div>
+    </section>
+
+    <section id="what"><div class="wrap">
+      <h2 data-t="what.title"></h2>
+      <div class="split">
+        <div class="lead">
+          <p data-t="what.p1"></p>
+          <p data-t="what.p2"></p>
+          <p data-t="what.p3"></p>
+        </div>
+        <div>
+          <div id="blood" class="blood"></div>
+          <p class="small" data-t="what.note"></p>
+        </div>
+      </div>
+      <div class="flow">
+        <h3 data-t="what.tryTitle"></h3>
+        <div id="vessel" class="vessel"></div>
+        <label for="ironSlider" data-t="what.slider"></label>
+        <input type="range" id="ironSlider" min="0" max="10" step="1" value="1">
+        <div class="ends"><span data-t="what.less"></span><span data-t="what.enough"></span></div>
+        <p id="ironText" class="flow-text" role="status"></p>
+        <p class="small" data-t="what.dots"></p>
+      </div>
+    </div></section>
+
+    <section id="signs" class="tint"><div class="wrap">
+      <h2 data-t="signs.title"></h2>
+      <h3 data-t="signs.commonTitle"></h3>
+      <ul id="commonSigns" class="signs"></ul>
+      <div class="severe">
+        <h3 data-t="signs.severeTitle"></h3>
+        <p data-t="signs.severeNote"></p>
+        <ul id="severeSigns" class="signs"></ul>
+      </div>
+      <div class="test">
+        <h3 data-t="signs.testTitle"></h3>
+        <p data-t="signs.test"></p>
+      </div>
+    </div></section>
+
+    <section id="risk"><div class="wrap">
+      <h2 data-t="risk.title"></h2>
+      <p data-t="risk.intro"></p>
+      <ul id="riskGroups" class="groups"></ul>
+      <figure class="chart">
+        <figcaption>
+          <h3 data-t="risk.chartTitle"></h3>
+          <p data-t="risk.chartSub"></p>
+          <p data-t="risk.tapHint"></p>
+        </figcaption>
+        <div id="people" class="people"></div>
+        <p id="peopleText" class="people-text" role="status"></p>
+        <ul id="chart"></ul>
+        <p class="chart-note" data-t="risk.chartNote"></p>
+        <p class="small" data-t="risk.chartSource"></p>
+      </figure>
+    </div></section>
+
+    <section id="foods" class="tint"><div class="wrap">
+      <h2 data-t="foods.title"></h2>
+      <p data-t="foods.intro"></p>
+      <ul id="foodList" class="foods"></ul>
+      <p data-t="foods.nonveg"></p>
+      <p class="small" data-t="foods.source"></p>
+    </div></section>
+
+    <section id="plate"><div class="wrap">
+      <h2 data-t="plate.title"></h2>
+      <p data-t="plate.intro"></p>
+      <div class="builder">
+        <div id="plateArt" class="plate-art"></div>
+        <form id="plateForm"></form>
+        <div class="plate-result">
+          <div id="plateFeedback" role="status"></div>
+          <div class="actions">
+            <button type="button" id="plateSurprise" class="btn btn-main" data-t="plate.surprise"></button>
+            <button type="button" id="plateReset" class="btn btn-line" data-t="plate.reset"></button>
+          </div>
+        </div>
+      </div>
+      <div id="sortGame" class="sort"></div>
+    </div></section>
+
+    <section id="ration" class="brown"><div class="wrap">
+      <h2 data-t="ration.title"></h2>
+      <p data-t="ration.intro"></p>
+      <h3 id="haveTitle" data-t="ration.haveTitle"></h3>
+      <div id="have" class="have" role="group" aria-labelledby="haveTitle"></div>
+      <div role="status">
+        <h3 data-t="ration.ideasTitle"></h3>
+        <ul id="meals" class="meals"></ul>
+        <p id="mealTip" class="meal-tip"></p>
+      </div>
+      <h3 data-t="ration.rulesTitle"></h3>
+      <ul id="rationRules" class="ticks"></ul>
+      <p class="aside" data-t="ration.note"></p>
+    </div></section>
+
+    <section id="school"><div class="wrap">
+      <h2 data-t="school.title"></h2>
+      <p data-t="school.intro"></p>
+      <button type="button" id="startClass" class="btn btn-main" data-t="school.startClass"></button>
+      <p class="small hint" data-t="school.startHint"></p>
+      <ol id="lesson" class="lesson"></ol>
+      <div class="wifs">
+        <h3 data-t="school.wifsTitle"></h3>
+        <p data-t="school.wifs"></p>
+        <p><strong data-t="school.wifsRule"></strong></p>
+      </div>
+    </div></section>
+
+    <section id="quiz" class="tint"><div class="wrap">
+      <h2 data-t="quiz.title"></h2>
+      <p data-t="quiz.intro"></p>
+      <div id="quizBox" class="quiz"></div>
+    </div></section>
+
+    <section id="myths"><div class="wrap">
+      <h2 data-t="myths.title"></h2>
+      <p data-t="myths.intro"></p>
+      <ul id="mythList" class="myths"></ul>
+    </div></section>
+
+    <section id="about" class="tint"><div class="wrap">
+      <h2 data-t="about.title"></h2>
+      <p class="disclaimer" data-t="about.disclaimer"></p>
+      <button type="button" id="shareBtn" class="btn btn-main" data-t="ui.share" hidden></button>
+      <p id="shareText" role="status"></p>
+      <dl id="aboutList"></dl>
+      <h3 data-t="about.sourcesTitle"></h3>
+      <ul id="sourceList" class="sources"></ul>
+    </div></section>
+  </main>
+
+  <!-- Class timer: appears after "Start the 10-minute class" is pressed -->
+  <div id="timer" class="timer" role="region" hidden>
+    <b id="timerClock" class="clock" role="timer"></b>
+    <span id="timerText" class="timer-text" role="status"></span>
+    <div class="timer-btns">
+      <button type="button" id="timerPause" class="top-btn"></button>
+      <button type="button" id="timerNext" class="top-btn"></button>
+      <button type="button" id="timerEnd" class="top-btn" data-t="school.endClass"></button>
+    </div>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
