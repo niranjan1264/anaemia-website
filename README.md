@@ -61,14 +61,15 @@ title: { en: "Signs to notice", kn: "ಗಮನಿಸಬೇಕಾದ ಲಕ್ಷ
 |---|---|
 | What is anaemia? | Slider that changes the red cells and oxygen (an illustration, not a measurement) |
 | Who is at risk? | Tap a survey group to see it as 100 people |
-| Build your plate | 38 foods in four groups with a short note on each, "Surprise me", and the "with the meal, or later?" game |
+| The science of iron | Tap each stage to see how iron stores, supply and haemoglobin fall (an illustration, not a measurement) |
+| Build your plate | 45 foods in four groups, including some to eat only once in a while. Pick several in each group, or "None", and see how to get more iron |
 | Easy recipes | Tap a dish to open its ingredients and steps |
 | Short film | 75-second animated film with captions, for the classroom. It is drawn by the website, so there is no video file |
 | Ration shop guide | Tap what you have and see meals that use it |
 | School kit | Self-running 10-minute class: plays the film, points to signs and foods, builds the plate, runs the quiz. Edit the steps in `cues` in `content.js` |
 | Myths and facts | Guess true or false first |
 
-The foods, film captions, tap-to-open answers, meals, game items and true/false statements are all in `content.js`. The drawings for foods and film scenes are in `script.js`.
+The foods, film captions, tap-to-open answers, meals and true/false statements are all in `content.js`. The drawings for foods and film scenes are in `script.js`.
 
 Spoken text uses the voices on the phone, computer or browser. For English the site uses Microsoft Mark if the device has it. Otherwise, and for Kannada, it picks a natural female voice first if there is one, and the teacher can choose another in **School kit**. Many computers have no Kannada voice: try Microsoft Edge with internet, or add Kannada in an Android phone's text-to-speech settings. Without a voice, the Listen button is hidden and the captions still show. The **Share** button appears once the site is published.
 

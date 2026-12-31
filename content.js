@@ -45,6 +45,7 @@ window.SITE = {
     risk:    { en: "Who is at risk?", kn: "ಯಾರಿಗೆ ಅಪಾಯ ಹೆಚ್ಚು?" },
     care:    { en: "Mothers and children", kn: "ತಾಯಂದಿರು, ಮಕ್ಕಳು" },
     foods:   { en: "Iron-rich foods", kn: "ಕಬ್ಬಿಣಾಂಶದ ಆಹಾರ" },
+    science: { en: "The science of iron", kn: "ಕಬ್ಬಿಣಾಂಶದ ವಿಜ್ಞಾನ" },
     plate:   { en: "Build your plate", kn: "ನಿಮ್ಮ ಊಟದ ತಟ್ಟೆ" },
     ration:  { en: "Ration shop guide", kn: "ರೇಷನ್ ಅಂಗಡಿ ಮಾರ್ಗದರ್ಶಿ" },
     recipes: { en: "Easy recipes", kn: "ಸುಲಭ ಅಡುಗೆ" },
@@ -157,14 +158,55 @@ window.SITE = {
     source: { en: "Food values: Indian Food Composition Tables 2017, ICMR-NIN", kn: "ಆಹಾರದ ಮೌಲ್ಯಗಳು: ಭಾರತೀಯ ಆಹಾರ ಸಂಯೋಜನೆ ಕೋಷ್ಟಕ (IFCT) 2017, ICMR-NIN" }
   },
 
+  /* ---------- The science of iron (kn: needs native-speaker review) -------
+     Do not add exact absorption numbers. They change from person to person
+     and from meal to meal.                                                  */
+  science: {
+    title: { en: "The science of iron", kn: "ಕಬ್ಬಿಣಾಂಶದ ವಿಜ್ಞಾನ" },
+    intro: { en: "What happens to iron after you eat it, and why the foods you eat together matter.", kn: "ತಿಂದ ಮೇಲೆ ಕಬ್ಬಿಣಾಂಶಕ್ಕೆ ಏನಾಗುತ್ತದೆ? ಯಾವ ಆಹಾರವನ್ನು ಯಾವುದರ ಜೊತೆ ತಿನ್ನುತ್ತೇವೆ ಎಂಬುದು ಏಕೆ ಮುಖ್ಯ? ಇಲ್ಲಿ ನೋಡಿ." },
+    journeyTitle: { en: "From your plate to your blood", kn: "ತಟ್ಟೆಯಿಂದ ರಕ್ತದವರೆಗೆ" },
+    journey: [
+      { art: "mealplate", title: { en: "Food", kn: "ಆಹಾರ" }, text: { en: "Digestion frees the iron from ragi, pulses and greens.", kn: "ರಾಗಿ, ಕಾಳು, ಸೊಪ್ಪು ಜೀರ್ಣವಾದಾಗ ಅದರಲ್ಲಿರುವ ಕಬ್ಬಿಣಾಂಶ ಹೊರಬರುತ್ತದೆ." } },
+      { art: "gut", title: { en: "Small intestine", kn: "ಸಣ್ಣ ಕರುಳು" }, text: { en: "Part of the iron passes through its wall into the blood.", kn: "ಸ್ವಲ್ಪ ಕಬ್ಬಿಣಾಂಶ ಕರುಳಿನ ಗೋಡೆ ದಾಟಿ ರಕ್ತ ಸೇರುತ್ತದೆ." } },
+      { art: "marrow", title: { en: "Bone marrow", kn: "ಮೂಳೆ ಮಜ್ಜೆ" }, text: { en: "The soft centre of bones uses iron to make new red blood cells.", kn: "ಮೂಳೆಯ ಒಳಗಿನ ಮೃದು ಭಾಗ ಕಬ್ಬಿಣಾಂಶ ಬಳಸಿ ಹೊಸ ಕೆಂಪು ರಕ್ತಕಣ ತಯಾರಿಸುತ್ತದೆ." } },
+      { art: "redcells", title: { en: "Red blood cells", kn: "ಕೆಂಪು ರಕ್ತಕಣಗಳು" }, text: { en: "Iron in haemoglobin holds oxygen and carries it around the body.", kn: "ಹಿಮೋಗ್ಲೋಬಿನ್ ಒಳಗಿನ ಕಬ್ಬಿಣಾಂಶ ಆಮ್ಲಜನಕವನ್ನು ಹಿಡಿದು ದೇಹದೆಲ್ಲೆಡೆ ಸಾಗಿಸುತ್ತದೆ." } },
+      { art: "reuse", title: { en: "Used again", kn: "ಮತ್ತೆ ಬಳಕೆ" }, text: { en: "Red cells live for about four months. The body then saves their iron and uses it again.", kn: "ಕೆಂಪು ಕಣಗಳು ಸುಮಾರು ನಾಲ್ಕು ತಿಂಗಳು ಬದುಕುತ್ತವೆ. ನಂತರ ದೇಹ ಅವುಗಳ ಕಬ್ಬಿಣಾಂಶವನ್ನು ಉಳಿಸಿ ಮತ್ತೆ ಬಳಸುತ್ತದೆ." } }
+    ],
+    kindsTitle: { en: "Two kinds of iron in food", kn: "ಆಹಾರದಲ್ಲಿ ಎರಡು ಬಗೆಯ ಕಬ್ಬಿಣಾಂಶ" },
+    kinds: { en: "Plant foods have non-haem iron. Fish and meat also have haem iron, which the body absorbs more easily. So with ragi, pulses and greens, what you eat alongside makes a big difference.", kn: "ಸಸ್ಯಾಹಾರದಲ್ಲಿ ಇರುವುದು ನಾನ್-ಹೀಮ್ ಕಬ್ಬಿಣಾಂಶ. ಮೀನು, ಮಾಂಸದಲ್ಲಿ ಹೀಮ್ ಕಬ್ಬಿಣಾಂಶವೂ ಇದೆ, ಅದನ್ನು ದೇಹ ಸುಲಭವಾಗಿ ಹೀರಿಕೊಳ್ಳುತ್ತದೆ. ಹಾಗಾಗಿ ರಾಗಿ, ಕಾಳು, ಸೊಪ್ಪಿನ ಜೊತೆ ಏನು ತಿನ್ನುತ್ತೀರಿ ಎಂಬುದು ತುಂಬಾ ಮುಖ್ಯ." },
+    mixTitle: { en: "What helps and what slows iron from plants", kn: "ಸಸ್ಯಾಹಾರದ ಕಬ್ಬಿಣಾಂಶಕ್ಕೆ ಯಾವುದು ಸಹಾಯ, ಯಾವುದು ಅಡ್ಡಿ?" },
+    mix: [
+      { art: "lemon", helps: true, title: { en: "Vitamin C helps", kn: "ವಿಟಮಿನ್ ಸಿ ಸಹಾಯ ಮಾಡುತ್ತದೆ" }, text: { en: "It changes plant iron into a form the intestine can take in easily. Add lemon, amla or guava to the meal.", kn: "ಸಸ್ಯಾಹಾರದ ಕಬ್ಬಿಣಾಂಶವನ್ನು ಕರುಳು ಸುಲಭವಾಗಿ ಹೀರುವ ರೂಪಕ್ಕೆ ಬದಲಿಸುತ್ತದೆ. ಊಟಕ್ಕೆ ನಿಂಬೆ, ನೆಲ್ಲಿಕಾಯಿ ಅಥವಾ ಸೀಬೆಹಣ್ಣು ಸೇರಿಸಿ." } },
+      { art: "tea", title: { en: "Polyphenols slow it", kn: "ಪಾಲಿಫಿನಾಲ್ ಅಡ್ಡಿ ಮಾಡುತ್ತದೆ" }, text: { en: "These natural substances in tea and coffee bind to iron. Drink them between meals.", kn: "ಟೀ, ಕಾಫಿಯಲ್ಲಿರುವ ಈ ವಸ್ತುಗಳು ಕಬ್ಬಿಣಾಂಶಕ್ಕೆ ಅಂಟಿಕೊಳ್ಳುತ್ತವೆ. ಊಟದ ಜೊತೆ ಬೇಡ, ನಡುವೆ ಬೇರೆ ಸಮಯದಲ್ಲಿ ಕುಡಿಯಿರಿ." } },
+      { art: "horsegram", title: { en: "Phytate slows it", kn: "ಫೈಟೇಟ್ ಅಡ್ಡಿ ಮಾಡುತ್ತದೆ" }, text: { en: "Grains and pulses contain phytate, which holds on to iron. Soaking, sprouting and fermenting reduce it. Keep eating these foods.", kn: "ಧಾನ್ಯ, ಕಾಳುಗಳಲ್ಲಿರುವ ಫೈಟೇಟ್ ಕಬ್ಬಿಣಾಂಶವನ್ನು ಹಿಡಿದಿಟ್ಟುಕೊಳ್ಳುತ್ತದೆ. ನೆನೆಸುವುದು, ಮೊಳಕೆ ಬರಿಸುವುದು, ಹುದುಗಿಸುವುದರಿಂದ ಅದು ಕಡಿಮೆಯಾಗುತ್ತದೆ. ಈ ಆಹಾರಗಳನ್ನು ಬಿಡಬೇಡಿ." } },
+      { art: "milk", title: { en: "Calcium can slow it", kn: "ಕ್ಯಾಲ್ಸಿಯಂ ಅಡ್ಡಿ ಮಾಡಬಹುದು" }, text: { en: "Milk and curd are good foods. Have them at a different time from your most iron-rich meal.", kn: "ಹಾಲು, ಮೊಸರು ಒಳ್ಳೆಯ ಆಹಾರ. ಕಬ್ಬಿಣಾಂಶ ಹೆಚ್ಚಿರುವ ಊಟದ ಜೊತೆ ಬಿಟ್ಟು ಬೇರೆ ಸಮಯದಲ್ಲಿ ತೆಗೆದುಕೊಳ್ಳಿ." } }
+    ],
+    stagesTitle: { en: "How iron runs low, step by step", kn: "ಕಬ್ಬಿಣಾಂಶ ಹಂತ ಹಂತವಾಗಿ ಹೇಗೆ ಕಡಿಮೆಯಾಗುತ್ತದೆ?" },
+    stagesHint: { en: "Tap each stage and watch the bars.", kn: "ಪ್ರತಿ ಹಂತವನ್ನು ಒತ್ತಿ, ಪಟ್ಟಿಗಳು ಹೇಗೆ ಬದಲಾಗುತ್ತವೆ ನೋಡಿ." },
+    bars: [
+      { en: "Iron stored in the body", kn: "ದೇಹದಲ್ಲಿ ಉಳಿತಾಯವಾಗಿರುವ ಕಬ್ಬಿಣಾಂಶ" },
+      { en: "Iron for making red cells", kn: "ಕೆಂಪು ಕಣ ತಯಾರಿಸಲು ಸಿಗುವ ಕಬ್ಬಿಣಾಂಶ" },
+      { en: "Haemoglobin", kn: "ಹಿಮೋಗ್ಲೋಬಿನ್" }
+    ],
+    words: [ { en: "Enough", kn: "ಸಾಕಷ್ಟು" }, { en: "Low", kn: "ಕಡಿಮೆ" }, { en: "Very low", kn: "ತುಂಬಾ ಕಡಿಮೆ" } ],
+    // levels: how full each bar is drawn. This is an illustration, not a measurement.
+    stages: [
+      { levels: [100, 100, 100], en: "Enough iron", kn: "ಸಾಕಷ್ಟು ಕಬ್ಬಿಣಾಂಶ", text: { en: "The body has iron to use and some saved, mainly in the liver, spleen and bone marrow.", kn: "ಬಳಸಲು ಕಬ್ಬಿಣಾಂಶ ಇದೆ. ಸ್ವಲ್ಪ ಉಳಿತಾಯವೂ ಇದೆ, ಮುಖ್ಯವಾಗಿ ಯಕೃತ್ತು, ಗುಲ್ಮ ಮತ್ತು ಮೂಳೆ ಮಜ್ಜೆಯಲ್ಲಿ." } },
+      { levels: [20, 100, 100], en: "1. Stores fall", kn: "1. ಉಳಿತಾಯ ಇಳಿಯುತ್ತದೆ", text: { en: "The body uses up its savings. Blood is still made normally, so there may be no signs.", kn: "ದೇಹ ತನ್ನ ಉಳಿತಾಯವನ್ನು ಖರ್ಚು ಮಾಡುತ್ತದೆ. ರಕ್ತ ಸರಿಯಾಗಿಯೇ ತಯಾರಾಗುತ್ತದೆ, ಹಾಗಾಗಿ ಯಾವ ಲಕ್ಷಣವೂ ಕಾಣದಿರಬಹುದು." } },
+      { levels: [8, 45, 85], en: "2. Supply runs short", kn: "2. ಪೂರೈಕೆ ಸಾಲುವುದಿಲ್ಲ", text: { en: "The bone marrow does not get enough iron. Haemoglobin may still look normal in a test.", kn: "ಮೂಳೆ ಮಜ್ಜೆಗೆ ಸಾಕಷ್ಟು ಕಬ್ಬಿಣಾಂಶ ಸಿಗುವುದಿಲ್ಲ. ಪರೀಕ್ಷೆಯಲ್ಲಿ ಹಿಮೋಗ್ಲೋಬಿನ್ ಇನ್ನೂ ಸರಿಯಾಗಿಯೇ ಕಾಣಬಹುದು." } },
+      { levels: [5, 20, 45], en: "3. Anaemia", kn: "3. ರಕ್ತಹೀನತೆ", text: { en: "Haemoglobin falls. Red cells become fewer, smaller and paler, and carry less oxygen.", kn: "ಹಿಮೋಗ್ಲೋಬಿನ್ ಇಳಿಯುತ್ತದೆ. ಕೆಂಪು ಕಣಗಳು ಕಡಿಮೆ, ಚಿಕ್ಕದು, ಮಾಸಲು ಆಗುತ್ತವೆ. ಸಾಗಿಸುವ ಆಮ್ಲಜನಕವೂ ಕಡಿಮೆ." } }
+    ],
+    stagesNote: { en: "Simple illustration, not a test. Only a blood test can show your own level. That is why eating well early matters.", kn: "ಇದು ಸರಳ ಚಿತ್ರಣ, ಪರೀಕ್ಷೆ ಅಲ್ಲ. ನಿಮ್ಮ ಮಟ್ಟ ತಿಳಿಯಲು ರಕ್ತ ಪರೀಕ್ಷೆಯೇ ಬೇಕು. ಅದಕ್ಕೇ ಮೊದಲಿನಿಂದಲೇ ಚೆನ್ನಾಗಿ ತಿನ್ನುವುದು ಮುಖ್ಯ." }
+  },
+
   /* ------------ Build your plate (kn: needs native-speaker review) -------- */
   plate: {
     title: { en: "Build your plate", kn: "ನಿಮ್ಮ ಊಟದ ತಟ್ಟೆ ಸಿದ್ಧಮಾಡಿ" },
-    intro: { en: "Pick one from each group and see how to make the meal better.", kn: "ಪ್ರತಿ ಗುಂಪಿನಿಂದ ಒಂದನ್ನು ಆರಿಸಿ. ಊಟವನ್ನು ಇನ್ನೂ ಉತ್ತಮ ಮಾಡುವುದು ಹೇಗೆಂದು ನೋಡಿ." },
+    intro: { en: "Pick everything in your meal and see how to get more iron from it. If you skip a group, pick “None”.", kn: "ನಿಮ್ಮ ಊಟದಲ್ಲಿ ಇರುವುದನ್ನೆಲ್ಲ ಆರಿಸಿ. ಅದರಿಂದ ಹೆಚ್ಚು ಕಬ್ಬಿಣಾಂಶ ಪಡೆಯುವುದು ಹೇಗೆಂದು ನೋಡಿ. ಒಂದು ಗುಂಪಿನಿಂದ ಏನೂ ಇಲ್ಲದಿದ್ದರೆ “ಯಾವುದೂ ಇಲ್ಲ” ಆರಿಸಿ." },
     empty: { en: "Empty plate", kn: "ಖಾಲಿ ತಟ್ಟೆ" },
     onPlate: { en: "On your plate:", kn: "ನಿಮ್ಮ ತಟ್ಟೆಯಲ್ಲಿ:" },
     // tags: vitc = shows the vitamin C message, tea = shows the tea/coffee message,
-    //       green = leafy green, ragi = iron-rich grain
+    //       green = leafy green, ragi = iron-rich grain, less = eat only once in a while
     groups: [
       { id: "grain", en: "Grain", kn: "ಧಾನ್ಯ", items: [
         { id: "ragi", tag: "ragi", en: "Ragi mudde", kn: "ರಾಗಿ ಮುದ್ದೆ", note: { en: "Ragi has more iron than many everyday grains.", kn: "ದಿನನಿತ್ಯದ ಹಲವು ಧಾನ್ಯಗಳಿಗಿಂತ ರಾಗಿಯಲ್ಲಿ ಕಬ್ಬಿಣಾಂಶ ಹೆಚ್ಚು." } },
@@ -175,7 +217,9 @@ window.SITE = {
         { id: "navane", tag: "", en: "Foxtail millet", kn: "ನವಣೆ ಅನ್ನ", note: { en: "Cook this millet like rice for a change.", kn: "ಬದಲಾವಣೆಗೆ ಇದನ್ನು ಅನ್ನದಂತೆ ಬೇಯಿಸಿ." } },
         { id: "chapati", tag: "", en: "Chapati", kn: "ಚಪಾತಿ", note: { en: "Fill it with dal or greens for the lunch box.", kn: "ಊಟದ ಡಬ್ಬಿಗೆ ಒಳಗೆ ಬೇಳೆ ಅಥವಾ ಸೊಪ್ಪಿನ ಪಲ್ಯ ಇಡಿ." } },
         { id: "akkirotti", tag: "", en: "Akki rotti", kn: "ಅಕ್ಕಿ ರೊಟ್ಟಿ", note: { en: "Add grated carrot and greens to the dough.", kn: "ಹಿಟ್ಟಿಗೆ ತುರಿದ ಕ್ಯಾರೆಟ್, ಸೊಪ್ಪು ಸೇರಿಸಿ." } },
-        { id: "idli", tag: "", en: "Idli", kn: "ಇಡ್ಲಿ", note: { en: "Eat it with a bowl of thick vegetable sambar.", kn: "ತರಕಾರಿ ಹಾಕಿದ ಗಟ್ಟಿ ಸಾಂಬಾರ್ ಜೊತೆ ತಿನ್ನಿ." } }
+        { id: "idli", tag: "", en: "Idli", kn: "ಇಡ್ಲಿ", note: { en: "Eat it with a bowl of thick vegetable sambar.", kn: "ತರಕಾರಿ ಹಾಕಿದ ಗಟ್ಟಿ ಸಾಂಬಾರ್ ಜೊತೆ ತಿನ್ನಿ." } },
+        { id: "noodles", tag: "less", en: "Instant noodles", kn: "ನೂಡಲ್ಸ್", note: { en: "Made from refined flour, which has less iron than ragi. Have ragi rotti or dosa instead.", kn: "ಮೈದಾದಿಂದ ಮಾಡಿದ್ದು, ರಾಗಿಗಿಂತ ಕಬ್ಬಿಣಾಂಶ ಕಡಿಮೆ. ಬದಲಿಗೆ ರಾಗಿ ರೊಟ್ಟಿ ಅಥವಾ ದೋಸೆ ತಿನ್ನಿ." } },
+        { id: "bread", tag: "less", en: "White bread", kn: "ಬಿಳಿ ಬ್ರೆಡ್", note: { en: "Made from refined flour, which has less iron than ragi. Have ragi or chapati instead.", kn: "ಮೈದಾದಿಂದ ಮಾಡಿದ್ದು, ರಾಗಿಗಿಂತ ಕಬ್ಬಿಣಾಂಶ ಕಡಿಮೆ. ಬದಲಿಗೆ ರಾಗಿ ಅಥವಾ ಚಪಾತಿ ತಿನ್ನಿ." } }
       ] },
       { id: "pulse", en: "Dal or pulse", kn: "ಬೇಳೆ ಅಥವಾ ಕಾಳು", items: [
         { id: "horsegram", tag: "", en: "Horse gram", kn: "ಹುರುಳಿ ಕಾಳು", note: { en: "Highest in iron of the five foods listed above.", kn: "ಮೇಲೆ ಕೊಟ್ಟಿರುವ ಐದು ಆಹಾರಗಳಲ್ಲಿ ಕಬ್ಬಿಣಾಂಶ ಇದರಲ್ಲೇ ಹೆಚ್ಚು." } },
@@ -185,7 +229,8 @@ window.SITE = {
         { id: "moong", tag: "", en: "Green gram", kn: "ಹೆಸರು ಕಾಳು", note: { en: "Sprouts easily. Good in kosambari with lemon.", kn: "ಸುಲಭವಾಗಿ ಮೊಳಕೆ ಬರುತ್ತದೆ. ನಿಂಬೆ ಹಾಕಿದ ಕೋಸಂಬರಿಗೆ ಚೆನ್ನ." } },
         { id: "cowpea", tag: "", en: "Cowpea", kn: "ಅಲಸಂದೆ ಕಾಳು", note: { en: "Cook as saaru or dry palya.", kn: "ಸಾರು ಅಥವಾ ಪಲ್ಯ ಮಾಡಿ." } },
         { id: "avare", tag: "", en: "Avarekalu", kn: "ಅವರೆ ಕಾಳು", note: { en: "A winter favourite for saaru and upma.", kn: "ಚಳಿಗಾಲದಲ್ಲಿ ಸಾರು, ಉಪ್ಪಿಟ್ಟಿಗೆ ಎಲ್ಲರ ಇಷ್ಟ." } },
-        { id: "peanut", tag: "", en: "Peanuts", kn: "ಕಡಲೆಕಾಯಿ", note: { en: "Boil them, or grind into chutney.", kn: "ಬೇಯಿಸಿ ತಿನ್ನಿ, ಅಥವಾ ಚಟ್ನಿ ಮಾಡಿ." } }
+        { id: "peanut", tag: "", en: "Peanuts", kn: "ಕಡಲೆಕಾಯಿ", note: { en: "Boil them, or grind into chutney.", kn: "ಬೇಯಿಸಿ ತಿನ್ನಿ, ಅಥವಾ ಚಟ್ನಿ ಮಾಡಿ." } },
+        { id: "mixture", tag: "less", en: "Fried mixture", kn: "ಖಾರ ಮಿಕ್ಸ್ಚರ್", note: { en: "Fried and salty. Have boiled kaalu or usli instead.", kn: "ಎಣ್ಣೆ, ಉಪ್ಪು ಹೆಚ್ಚು. ಬದಲಿಗೆ ಬೇಯಿಸಿದ ಕಾಳು ಅಥವಾ ಉಸ್ಲಿ ತಿನ್ನಿ." } }
       ] },
       { id: "veg", en: "Vegetable", kn: "ತರಕಾರಿ", items: [
         { id: "amaranth", tag: "green", en: "Red amaranth", kn: "ಕೆಂಪು ಹರಿವೆ", note: { en: "An iron-rich leaf that grows easily at home.", kn: "ಕಬ್ಬಿಣಾಂಶ ಹೆಚ್ಚಿರುವ ಸೊಪ್ಪು, ಮನೆಯಲ್ಲೇ ಸುಲಭವಾಗಿ ಬೆಳೆಯಬಹುದು." } },
@@ -198,7 +243,9 @@ window.SITE = {
         { id: "carrot", tag: "", en: "Carrot", kn: "ಕ್ಯಾರೆಟ್", note: { en: "Good for vitamin A. Eat raw or cooked.", kn: "ವಿಟಮಿನ್ ಎ ಸಿಗುತ್ತದೆ. ಹಸಿ ಅಥವಾ ಬೇಯಿಸಿ ತಿನ್ನಿ." } },
         { id: "beetroot", tag: "", en: "Beetroot", kn: "ಬೀಟ್‌ರೂಟ್", note: { en: "Its red colour is not iron. Eat it with greens and pulses.", kn: "ಇದರ ಕೆಂಪು ಬಣ್ಣ ಕಬ್ಬಿಣಾಂಶ ಅಲ್ಲ. ಸೊಪ್ಪು, ಕಾಳಿನ ಜೊತೆ ತಿನ್ನಿ." } },
         { id: "pumpkin", tag: "", en: "Pumpkin", kn: "ಕುಂಬಳ ಕಾಯಿ", note: { en: "Good for vitamin A, and it stores well.", kn: "ವಿಟಮಿನ್ ಎ ಸಿಗುತ್ತದೆ, ಬಹಳ ದಿನ ಇಡಬಹುದು." } },
-        { id: "brinjal", tag: "", en: "Brinjal", kn: "ಬದನೆ ಕಾಯಿ", note: { en: "Cook it with kaalu to add iron to the dish.", kn: "ಕಾಳಿನ ಜೊತೆ ಬೇಯಿಸಿದರೆ ಕಬ್ಬಿಣಾಂಶವೂ ಸೇರುತ್ತದೆ." } }
+        { id: "brinjal", tag: "", en: "Brinjal", kn: "ಬದನೆ ಕಾಯಿ", note: { en: "Cook it with kaalu to add iron to the dish.", kn: "ಕಾಳಿನ ಜೊತೆ ಬೇಯಿಸಿದರೆ ಕಬ್ಬಿಣಾಂಶವೂ ಸೇರುತ್ತದೆ." } },
+        { id: "chips", tag: "less", en: "Potato chips", kn: "ಆಲೂ ಚಿಪ್ಸ್", note: { en: "Fried and salty. They do not take the place of vegetables. Have soppina palya instead.", kn: "ಎಣ್ಣೆ, ಉಪ್ಪು ಹೆಚ್ಚು. ಇದು ತರಕಾರಿಯ ಬದಲಿ ಅಲ್ಲ. ಸೊಪ್ಪಿನ ಪಲ್ಯ ತಿನ್ನಿ." } },
+        { id: "pickle", tag: "less", en: "Only pickle", kn: "ಬರೀ ಉಪ್ಪಿನಕಾಯಿ", note: { en: "Very salty, and too little to count as a vegetable. Add greens or any vegetable.", kn: "ಉಪ್ಪು ತುಂಬಾ ಹೆಚ್ಚು. ತರಕಾರಿಯ ಬದಲು ಇದು ಸಾಲದು. ಸೊಪ್ಪು ಅಥವಾ ಯಾವುದಾದರೂ ತರಕಾರಿ ಸೇರಿಸಿ." } }
       ] },
       { id: "side", en: "Drink or side", kn: "ಪಾನೀಯ ಅಥವಾ ಜೊತೆಗೆ", items: [
         { id: "lemon", tag: "vitc", en: "Lemon", kn: "ನಿಂಬೆ", note: { en: "Squeeze it on just before eating.", kn: "ತಿನ್ನುವ ಸ್ವಲ್ಪ ಮುಂಚೆ ಹಿಂಡಿ." } },
@@ -210,47 +257,33 @@ window.SITE = {
         { id: "banana", tag: "", en: "Banana", kn: "ಬಾಳೆಹಣ್ಣು", note: { en: "Good for energy, but low in vitamin C. Add lemon too.", kn: "ಶಕ್ತಿಗೆ ಒಳ್ಳೆಯದು, ಆದರೆ ವಿಟಮಿನ್ ಸಿ ಕಡಿಮೆ. ನಿಂಬೆಯೂ ಸೇರಿಸಿ." } },
         { id: "water", tag: "", en: "Water", kn: "ನೀರು", note: { en: "The best everyday drink with a meal.", kn: "ಊಟದ ಜೊತೆ ದಿನಾ ಕುಡಿಯಲು ಇದೇ ಉತ್ತಮ." } },
         { id: "tea", tag: "tea", en: "Tea", kn: "ಟೀ", note: { en: "Reduces the iron you absorb from this meal.", kn: "ಈ ಊಟದಿಂದ ಸಿಗುವ ಕಬ್ಬಿಣಾಂಶವನ್ನು ಕಡಿಮೆ ಮಾಡುತ್ತದೆ." } },
-        { id: "coffee", tag: "tea", en: "Coffee", kn: "ಕಾಫಿ", note: { en: "Reduces the iron you absorb from this meal.", kn: "ಈ ಊಟದಿಂದ ಸಿಗುವ ಕಬ್ಬಿಣಾಂಶವನ್ನು ಕಡಿಮೆ ಮಾಡುತ್ತದೆ." } }
+        { id: "coffee", tag: "tea", en: "Coffee", kn: "ಕಾಫಿ", note: { en: "Reduces the iron you absorb from this meal.", kn: "ಈ ಊಟದಿಂದ ಸಿಗುವ ಕಬ್ಬಿಣಾಂಶವನ್ನು ಕಡಿಮೆ ಮಾಡುತ್ತದೆ." } },
+        { id: "softdrink", tag: "less", en: "Soft drink", kn: "ಕೂಲ್ ಡ್ರಿಂಕ್", note: { en: "Mostly sugar and water. Have water or lemon juice instead.", kn: "ಹೆಚ್ಚಾಗಿ ಸಕ್ಕರೆ ಮತ್ತು ನೀರು. ಬದಲಿಗೆ ನೀರು ಅಥವಾ ನಿಂಬೆ ಪಾನಕ ಕುಡಿಯಿರಿ." } },
+        { id: "biscuit", tag: "less", en: "Biscuits", kn: "ಬಿಸ್ಕತ್ತು", note: { en: "Mostly refined flour and sugar. Have a fruit such as guava instead.", kn: "ಹೆಚ್ಚಾಗಿ ಮೈದಾ ಮತ್ತು ಸಕ್ಕರೆ. ಬದಲಿಗೆ ಸೀಬೆಯಂತಹ ಹಣ್ಣು ತಿನ್ನಿ." } }
       ] }
     ],
     nextGroup: { en: "Next:", kn: "ಮುಂದೆ:" },
+    none: { en: "None", kn: "ಯಾವುದೂ ಇಲ್ಲ" },
+    pickMany: { en: "Pick as many as you like.", kn: "ಎಷ್ಟು ಬೇಕಾದರೂ ಆರಿಸಿ." },
     notesTitle: { en: "About your meal", kn: "ನಿಮ್ಮ ಊಟದ ಬಗ್ಗೆ" },
-    start: { en: "Start by picking a grain.", kn: "ಮೊದಲು ಒಂದು ಧಾನ್ಯ ಆರಿಸಿ." },
+    start: { en: "Start by picking your grains.", kn: "ಮೊದಲು ಧಾನ್ಯಗಳನ್ನು ಆರಿಸಿ." },
     missing: { en: "Still to pick:", kn: "ಇನ್ನೂ ಆರಿಸಬೇಕಾದದ್ದು:" },
+    goodTitle: { en: "Good for iron", kn: "ಕಬ್ಬಿಣಾಂಶಕ್ಕೆ ಒಳ್ಳೆಯದು" },
+    goodRagi: { en: "Ragi gives iron", kn: "ರಾಗಿಯಲ್ಲಿ ಕಬ್ಬಿಣಾಂಶ ಇದೆ" },
+    goodPulse: { en: "Dal and pulses give iron", kn: "ಬೇಳೆ, ಕಾಳಿನಲ್ಲಿ ಕಬ್ಬಿಣಾಂಶ ಇದೆ" },
+    goodGreen: { en: "Leafy greens give iron", kn: "ಸೊಪ್ಪಿನಲ್ಲಿ ಕಬ್ಬಿಣಾಂಶ ಇದೆ" },
     vitc: { en: "Vitamin C helps absorb iron", kn: "ವಿಟಮಿನ್ ಸಿ ಕಬ್ಬಿಣಾಂಶ ಹೀರಿಕೊಳ್ಳಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ" },
     tea: { en: "Drink it at another time, not with this meal", kn: "ಇದನ್ನು ಊಟದ ಜೊತೆ ಬೇಡ, ಬೇರೆ ಸಮಯದಲ್ಲಿ ಕುಡಿಯಿರಿ" },
-    tryTitle: { en: "One thing to try:", kn: "ಒಂದು ಸಲಹೆ:" },
+    lessTitle: { en: "Only once in a while", kn: "ಅಪರೂಪಕ್ಕೆ ಮಾತ್ರ" },
+    tryTitle: { en: "To get more iron from this meal", kn: "ಈ ಊಟದಿಂದ ಹೆಚ್ಚು ಕಬ್ಬಿಣಾಂಶ ಪಡೆಯಲು" },
     tryTea: { en: "Swap the tea or coffee for lemon, amla or guava.", kn: "ಟೀ ಅಥವಾ ಕಾಫಿ ಬದಲು ನಿಂಬೆ, ನೆಲ್ಲಿಕಾಯಿ ಅಥವಾ ಸೀಬೆಹಣ್ಣು ತೆಗೆದುಕೊಳ್ಳಿ." },
+    tryPulse: { en: "Add a bowl of horse gram, masoor or Bengal gram.", kn: "ಒಂದು ಬಟ್ಟಲು ಹುರುಳಿ, ಮಸೂರ್ ಅಥವಾ ಕಡಲೆ ಸೇರಿಸಿ." },
+    tryGreen: { en: "Add leafy greens such as red amaranth.", kn: "ಕೆಂಪು ಹರಿವೆಯಂತಹ ಸೊಪ್ಪು ಸೇರಿಸಿ." },
     tryVitc: { en: "Add lemon, amla, guava or tomato.", kn: "ನಿಂಬೆ, ನೆಲ್ಲಿಕಾಯಿ, ಸೀಬೆಹಣ್ಣು ಅಥವಾ ಟೊಮೆಟೊ ಸೇರಿಸಿ." },
-    tryGreen: { en: "Try leafy greens such as red amaranth.", kn: "ಕೆಂಪು ಹರಿವೆಯಂತಹ ಸೊಪ್ಪು ತಿಂದು ನೋಡಿ." },
-    tryRagi: { en: "Try ragi in place of this grain on some days.", kn: "ಕೆಲವು ದಿನ ಈ ಧಾನ್ಯದ ಬದಲು ರಾಗಿ ತಿಂದು ನೋಡಿ." },
-    tryVariety: { en: "Good mix. Tomorrow, try a different pulse or green.", kn: "ಒಳ್ಳೆಯ ಊಟ. ನಾಳೆ ಬೇರೆ ಕಾಳು ಅಥವಾ ಸೊಪ್ಪು ತಿಂದು ನೋಡಿ." },
+    tryRagi: { en: "Add ragi, or have it as your grain on some days.", kn: "ರಾಗಿ ಸೇರಿಸಿ, ಅಥವಾ ಕೆಲವು ದಿನ ರಾಗಿಯನ್ನೇ ತಿನ್ನಿ." },
+    tryVariety: { en: "Great plate! Tomorrow, try a different pulse or green.", kn: "ತುಂಬಾ ಒಳ್ಳೆಯ ಊಟ! ನಾಳೆ ಬೇರೆ ಕಾಳು ಅಥವಾ ಸೊಪ್ಪು ತಿಂದು ನೋಡಿ." },
     surprise: { en: "Surprise me", kn: "ನೀವೇ ಆರಿಸಿ ಕೊಡಿ" },
     reset: { en: "Clear the plate", kn: "ತಟ್ಟೆ ಖಾಲಿ ಮಾಡಿ" }
-  },
-
-  /* ---- "With the meal, or later?" game (kn: needs native-speaker review) -- */
-  sort: {
-    title: { en: "Game: with the meal, or later?", kn: "ಆಟ: ಊಟದ ಜೊತೆಗಾ, ಆಮೇಲಾ?" },
-    intro: { en: "Put each one where it helps your body get iron.", kn: "ದೇಹಕ್ಕೆ ಕಬ್ಬಿಣಾಂಶ ಸಿಗಲು ಪ್ರತಿಯೊಂದನ್ನೂ ಸರಿಯಾದ ಕಡೆ ಹಾಕಿ." },
-    meal: { en: "With the meal", kn: "ಊಟದ ಜೊತೆ" },
-    later: { en: "At another time", kn: "ಬೇರೆ ಸಮಯದಲ್ಲಿ" },
-    left: { en: "{n} of {total}", kn: "{n} / {total}" },
-    right: { en: "Yes!", kn: "ಸರಿ!" },
-    wrong: { en: "Not there.", kn: "ಅಲ್ಲಿ ಅಲ್ಲ." },
-    whyMeal: { en: "It has vitamin C, which helps absorb iron.", kn: "ಇದರಲ್ಲಿ ವಿಟಮಿನ್ ಸಿ ಇದೆ. ಕಬ್ಬಿಣಾಂಶ ಹೀರಿಕೊಳ್ಳಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ." },
-    whyLater: { en: "With a meal, it reduces the iron you absorb.", kn: "ಊಟದ ಜೊತೆ ಕುಡಿದರೆ ಸಿಗುವ ಕಬ್ಬಿಣಾಂಶ ಕಡಿಮೆಯಾಗುತ್ತದೆ." },
-    done: { en: "You placed {n} of {total} correctly the first time.", kn: "{total} ರಲ್ಲಿ {n} ಸರಿಯಾಗಿ ಹಾಕಿದ್ದೀರಿ." },
-    again: { en: "Play again", kn: "ಮತ್ತೆ ಆಡಿ" },
-    // Items use the names and pictures from the plate builder above
-    items: [
-      { group: "side", id: "lemon", place: "meal" },
-      { group: "side", id: "tea", place: "later" },
-      { group: "side", id: "guava", place: "meal" },
-      { group: "side", id: "coffee", place: "later" },
-      { group: "veg", id: "tomato", place: "meal" },
-      { group: "side", id: "amla", place: "meal" }
-    ]
   },
 
   /* ----------- Ration shop guide (kn: needs native-speaker review) --------
@@ -487,6 +520,14 @@ window.SITE = {
       { q: { en: "Any lunch box ideas?", kn: "ಮಕ್ಕಳ ಊಟದ ಡಬ್ಬಿಗೆ ಏನು ಮಾಡಬಹುದು?" },
         a: { en: "Try kadale usli with lemon, ragi rotti with greens, or methi chapati with a piece of guava.", kn: "ನಿಂಬೆ ಹಾಕಿದ ಕಡಲೆ ಉಸ್ಲಿ, ಸೊಪ್ಪಿನ ರಾಗಿ ರೊಟ್ಟಿ, ಅಥವಾ ಮೆಂತ್ಯ ಚಪಾತಿ ಜೊತೆ ಸೀಬೆಹಣ್ಣು ಕೊಡಿ." } }
     ],
+    science: [
+      { q: { en: "How does the body control iron?", kn: "ದೇಹ ಕಬ್ಬಿಣಾಂಶವನ್ನು ಹೇಗೆ ನಿಯಂತ್ರಿಸುತ್ತದೆ?" },
+        a: { en: "The liver makes a hormone called hepcidin, which works like a gate. When stores are full, there is more hepcidin and less iron gets in. When stores are low, hepcidin falls and more iron gets in.", kn: "ಯಕೃತ್ತು ಹೆಪ್ಸಿಡಿನ್ ಎಂಬ ಹಾರ್ಮೋನ್ ತಯಾರಿಸುತ್ತದೆ. ಅದು ಬಾಗಿಲಿನಂತೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ಉಳಿತಾಯ ಸಾಕಷ್ಟಿದ್ದರೆ ಹೆಪ್ಸಿಡಿನ್ ಹೆಚ್ಚುತ್ತದೆ, ಒಳಗೆ ಬರುವ ಕಬ್ಬಿಣಾಂಶ ಕಡಿಮೆಯಾಗುತ್ತದೆ. ಉಳಿತಾಯ ಕಡಿಮೆಯಾದರೆ ಹೆಪ್ಸಿಡಿನ್ ಇಳಿಯುತ್ತದೆ, ಹೆಚ್ಚು ಕಬ್ಬಿಣಾಂಶ ಒಳಗೆ ಬರುತ್ತದೆ." } },
+      { q: { en: "For science class: what does vitamin C do to iron?", kn: "ವಿಜ್ಞಾನ ತರಗತಿಗೆ: ವಿಟಮಿನ್ ಸಿ ಕಬ್ಬಿಣಾಂಶಕ್ಕೆ ಏನು ಮಾಡುತ್ತದೆ?" },
+        a: { en: "Much of the iron from plants is in the ferric form, Fe³⁺. Vitamin C gives it an electron and turns it into the ferrous form, Fe²⁺. This is a reduction reaction. The intestine takes in Fe²⁺ more easily.", kn: "ಸಸ್ಯಾಹಾರದ ಕಬ್ಬಿಣಾಂಶ ಹೆಚ್ಚಾಗಿ ಫೆರಿಕ್ (Fe³⁺) ರೂಪದಲ್ಲಿರುತ್ತದೆ. ವಿಟಮಿನ್ ಸಿ ಅದಕ್ಕೆ ಒಂದು ಎಲೆಕ್ಟ್ರಾನ್ ಕೊಟ್ಟು ಫೆರಸ್ (Fe²⁺) ರೂಪಕ್ಕೆ ಬದಲಿಸುತ್ತದೆ. ಇದು ಅಪಕರ್ಷಣ (reduction) ಕ್ರಿಯೆ. ಕರುಳು Fe²⁺ ಅನ್ನು ಸುಲಭವಾಗಿ ಹೀರಿಕೊಳ್ಳುತ್ತದೆ." } },
+      { q: { en: "Is iron only for blood?", kn: "ಕಬ್ಬಿಣಾಂಶ ರಕ್ತಕ್ಕೆ ಮಾತ್ರವೇ?" },
+        a: { en: "No. Most of it is in the blood, but muscles use iron in myoglobin to store oxygen. Cells need it to make energy, and children need it for growth and brain development.", kn: "ಅಲ್ಲ. ಹೆಚ್ಚಿನ ಭಾಗ ರಕ್ತದಲ್ಲಿರುತ್ತದೆ. ಆದರೆ ಸ್ನಾಯುಗಳಲ್ಲಿ ಮಯೋಗ್ಲೋಬಿನ್ ಆಮ್ಲಜನಕ ಉಳಿಸಿಡಲು ಇದನ್ನು ಬಳಸುತ್ತದೆ. ಜೀವಕೋಶಗಳು ಶಕ್ತಿ ತಯಾರಿಸಲು ಬೇಕು. ಮಕ್ಕಳ ಬೆಳವಣಿಗೆ ಮತ್ತು ಮೆದುಳಿನ ಬೆಳವಣಿಗೆಗೂ ಬೇಕು." } }
+    ],
     school: [
       { q: { en: "Questions to discuss after the film", kn: "ಚಿತ್ರ ನೋಡಿದ ಮೇಲೆ ಚರ್ಚಿಸಲು ಪ್ರಶ್ನೆಗಳು" },
         a: { en: "Why did Kavya get a blood test and not just guess? What on her plate has iron? What would you change in today's lunch?", kn: "ಕಾವ್ಯ ಸುಮ್ಮನೆ ಊಹಿಸದೆ ರಕ್ತ ಪರೀಕ್ಷೆ ಏಕೆ ಮಾಡಿಸಿದಳು? ಅವಳ ತಟ್ಟೆಯಲ್ಲಿ ಯಾವುದರಲ್ಲಿ ಕಬ್ಬಿಣಾಂಶ ಇದೆ? ಇವತ್ತಿನ ನಿಮ್ಮ ಊಟದಲ್ಲಿ ಏನು ಬದಲಿಸುತ್ತೀರಿ?" } },
@@ -702,6 +743,9 @@ window.SITE = {
       { url: "https://www.who.int/news-room/fact-sheets/detail/anaemia",
         en: "Anaemia fact sheet, World Health Organization", kn: "ರಕ್ತಹೀನತೆ ಮಾಹಿತಿ ಪತ್ರ, ವಿಶ್ವ ಆರೋಗ್ಯ ಸಂಸ್ಥೆ (WHO)" },
       { url: "https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding", en: "Infant and young child feeding, World Health Organization", kn: "ಶಿಶು ಮತ್ತು ಚಿಕ್ಕ ಮಕ್ಕಳ ಆಹಾರ, ವಿಶ್ವ ಆರೋಗ್ಯ ಸಂಸ್ಥೆ (WHO)" },
+      { url: "https://lpi.oregonstate.edu/mic/minerals/iron", en: "Iron, Linus Pauling Institute, Oregon State University", kn: "ಕಬ್ಬಿಣಾಂಶ, ಲೈನಸ್ ಪೌಲಿಂಗ್ ಸಂಸ್ಥೆ, ಒರೆಗಾನ್ ಸ್ಟೇಟ್ ವಿಶ್ವವಿದ್ಯಾಲಯ" },
+      { url: "https://nutritionsource.hsph.harvard.edu/iron/", en: "Iron, Harvard T.H. Chan School of Public Health", kn: "ಕಬ್ಬಿಣಾಂಶ, ಹಾರ್ವರ್ಡ್ ಸಾರ್ವಜನಿಕ ಆರೋಗ್ಯ ಶಾಲೆ" },
+      { url: "https://www.ncbi.nlm.nih.gov/books/NBK499994/", en: "Anemia (life of red blood cells), StatPearls", kn: "ರಕ್ತಹೀನತೆ (ಕೆಂಪು ಕಣಗಳ ಆಯುಷ್ಯ), StatPearls" },
       { url: "https://pmsma.mohfw.gov.in/about-scheme/", en: "Free pregnancy check-ups on the 9th (PMSMA), Ministry of Health", kn: "9ನೇ ತಾರೀಖಿನ ಉಚಿತ ಗರ್ಭಿಣಿ ತಪಾಸಣೆ (PMSMA), ಆರೋಗ್ಯ ಸಚಿವಾಲಯ" },
       { url: "https://theprint.in/health/anaemia-incidence-lower-finds-icmr-survey-but-over-half-of-indias-women-still-affected/3107564/",
         en: "ICMR-NIN SAMPADA survey, news report in ThePrint", kn: "ICMR-NIN SAMPADA ಸಮೀಕ್ಷೆ, ThePrint ಸುದ್ದಿ ವರದಿ" },

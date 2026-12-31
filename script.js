@@ -5,17 +5,17 @@
   var S = window.SITE;
   var LANG_KEY = "anaemia-site-language";
   var lang = readLang();
-  var plate = {};                                  // chosen item per group, e.g. { grain: "ragi" }
+  var plate = {};                                  // chosen items per group, see "Build your plate"
   var quiz = { index: 0, picked: null, score: 0, done: false };
+  var stage = 0;                                   // stage shown in the science section
   var plateStep = 0;                               // food group shown in the plate builder
   var group = 0;                                   // survey group shown as 100 people
   var have = { rice: true, pulses: true };         // ticked items in the ration guide
   var lastHave = "";                               // item tapped last in the ration guide
   var guesses = {};                                // true/false guess for each myth
-  var sort = newSort();                            // "with the meal, or later?" game
   var timer = null;                                // self-running class, see startStep()
 
-  function newSort() { return { index: 0, score: 0, last: null, placed: { meal: [], later: [] } }; }
+
   function $(id) { return document.getElementById(id); }
   function t(item) { return item[lang] || item.en; }
   function other(item) { return lang === "kn" ? item.en : item.kn; }
@@ -69,6 +69,19 @@
     return '<g transform="translate(' + x + ' ' + y + ')"><circle r="' + r + '" fill="' + rind + '"/><circle r="' + (r - 5) + '" fill="' + flesh + '"/>' + spokes + '</g>';
   }
   var ART = {
+    mealplate: function () { return '<circle r="46" fill="#aab2b0"/><circle r="42" fill="#eef1ef"/><g transform="translate(-13 6) scale(.48)">' + ART.ragi() + '</g><g transform="translate(16 12) scale(.42)">' + ART.amaranth() + '</g><g transform="translate(8 -19) scale(.4)">' + ART.horsegram() + "</g>"; },
+    gut: function () { return '<path d="M-32 -30H22a10 10 0 0 1 0 20H-22a10 10 0 0 0 0 20H22a10 10 0 0 1 0 20H-30" fill="none" stroke="#b5584a" stroke-width="17" stroke-linecap="round"/><path d="M-32 -30H22a10 10 0 0 1 0 20H-22a10 10 0 0 0 0 20H22a10 10 0 0 1 0 20H-30" fill="none" stroke="#eda997" stroke-width="11" stroke-linecap="round"/>' + dots([[-20, -30], [6, -30], [18, -10], [-10, -10], [2, 10]], 3.5, "#4a2a1b"); },
+    marrow: function () { return '<g transform="rotate(-45)"><path d="M-26 -10H26C22 -26 44 -28 44 -12C52 -8 52 8 44 12C44 28 22 26 26 10H-26C-22 26 -44 28 -44 12C-52 8 -52 -8 -44 -12C-44 -28 -22 -26 -26 -10z" fill="#f6ead2" stroke="#b79b72" stroke-width="2.5"/><rect x="-28" y="-5" width="56" height="10" rx="5" fill="#a3211d"/></g>'; },
+    redcells: function () { return [[-20, -16], [20, -6], [-8, 24]].map(function (p) { return '<g transform="translate(' + p[0] + " " + p[1] + ')"><ellipse rx="21" ry="17" fill="#a3211d"/><ellipse rx="9" ry="6.5" fill="#7d1613"/><circle cx="-15" cy="-13" r="5" fill="#2f6f8a" stroke="#fff" stroke-width="1.5"/><circle cx="17" cy="9" r="5" fill="#2f6f8a" stroke="#fff" stroke-width="1.5"/></g>'; }).join(""); },
+    reuse: function () { return '<ellipse rx="17" ry="14" fill="#c4665b"/><ellipse rx="7" ry="5" fill="#a3211d"/><g fill="none" stroke="#2c6330" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M-34 -10A36 36 0 0 1 28 -22M34 10A36 36 0 0 1 -28 22"/><path d="M30 -38V-21H13M-30 38V21H-13"/></g>'; },
+    milk: function () { return tumbler("#ffffff"); },    none: function () { return '<circle r="36" fill="none" stroke="#7d8785" stroke-width="5"/><path d="M-25 25L25 -25" stroke="#7d8785" stroke-width="5" stroke-linecap="round"/>'; },
+    noodles: function () { return '<circle r="44" fill="#aab2b0"/><circle r="40" fill="#e6eae8"/><circle r="35" fill="#e8b84a"/><path d="M-28 -12q7 -9 14 0t14 0t14 0t10 -2M-31 1q8 -9 15 0t15 0t15 0t14 0M-28 14q7 -9 14 0t14 0t14 0t10 0" fill="none" stroke="#fbe6a2" stroke-width="5" stroke-linecap="round"/>'; },
+    bread: function () { return '<path d="M-34 34V-6C-46 -16 -38 -36 -18 -36H18C38 -36 46 -16 34 -6V34z" fill="#b9793a"/><path d="M-28 28V-9C-37 -17 -31 -30 -17 -30H17C31 -30 37 -17 28 -9V28z" fill="#fbf1dc"/>'; },
+    mixture: function () { return bowl("#d99a2b", "#f3cf63", 4) + dots([[-10, -12], [14, 4], [-4, 18]], 5, "#a8432a"); },
+    chips: function () { return [[-16, -14, -20], [17, -10, 25], [-6, 16, 10], [20, 20, -30]].map(function (p) { return '<g transform="translate(' + p[0] + " " + p[1] + ") rotate(" + p[2] + ')"><ellipse rx="25" ry="17" fill="#c98a1e"/><ellipse cy="-2" rx="24" ry="15" fill="#f4cf5e"/><path d="M-12 -4q12 6 24 0" fill="none" stroke="#d9a432" stroke-width="3"/></g>'; }).join(""); },
+    pickle: function () { return bowl("#a8321c", "#d9762b", 7); },
+    softdrink: function () { return '<path d="M-24 -32H24L17 42H-17z" fill="#e6eae8" stroke="#97a09e" stroke-width="3"/><path d="M-21 -16H21L15 38H-15z" fill="#4a1d14"/><path d="M4 -16L14 -46" stroke="#a3211d" stroke-width="6" stroke-linecap="round"/>' + dots([[-7, 0], [6, 10], [-3, 22]], 3, "#c98f7c"); },
+    biscuit: function () { return '<rect x="-36" y="-26" width="58" height="42" rx="7" fill="#b9793a"/><rect x="-22" y="-14" width="58" height="42" rx="7" fill="#9a5f28"/><rect x="-22" y="-17" width="58" height="42" rx="7" fill="#dca45c"/>' + dots([[-10, -6], [7, -6], [24, -6], [-10, 13], [7, 13], [24, 13]], 3, "#9a5f28"); },
     ragi: function () { return '<ellipse cy="6" rx="42" ry="38" fill="#3d2318"/><ellipse cx="-1" cy="1" rx="40" ry="37" fill="#7b4a35"/><path d="M-24 -10c6 -13 18 -18 30 -16" fill="none" stroke="#a87660" stroke-width="6" stroke-linecap="round"/>'; },
     rice: function () { return '<path d="M-44 20C-40 -14 -20 -34 0 -34S40 -14 44 20C30 34 -30 34 -44 20z" fill="#fff" stroke="#cfc8b8" stroke-width="2.5"/>' + dots([[-20, 6], [-8, -12], [8, -18], [18, -2], [2, 4], [-28, 18], [-6, 20], [14, 17], [30, 14]], 5, "#dcd5c4"); },
     jowar: function () { return '<circle r="42" fill="#cdb78a"/><circle r="39" fill="#efe1bd"/>' + dots([[-16, -14], [12, -20], [20, 8], [-6, 8], [-22, 14], [6, 25]], 6, "#cba872"); },
@@ -126,15 +139,20 @@
 
   // The plate is used on the home page and in the plate builder.
   var SPOTS = { grain: [100, 160, 1.15], pulse: [188, 98, 0.98], veg: [190, 208, 1], side: [348, 150, 1.05] };
-  function plateSvg(chosen, label, lastGroup) {
+  function plateSvg(chosen, label, lastItem) {
     var out = '<svg viewBox="0 0 410 300" role="img" aria-label="' + esc(label) + '">' +
       '<circle cx="150" cy="150" r="146" fill="#aab2b0"/><circle cx="150" cy="150" r="141" fill="#eef1ef"/><circle cx="150" cy="150" r="126" fill="#d9dfdd"/>' +
       '<path d="M44 108A114 114 0 0 1 104 46" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>';
     Object.keys(SPOTS).forEach(function (g) {
-      var p = SPOTS[g];
-      out += '<g transform="translate(' + p[0] + ' ' + p[1] + ') scale(' + p[2] + ')">' +
-        (chosen[g] ? "<g" + (g === lastGroup ? ' class="pop"' : "") + ">" + ART[chosen[g]]() + "</g>"
-                   : '<circle r="38" fill="none" stroke="#7d8785" stroke-width="2.5" stroke-dasharray="7 7"/>') + "</g>";
+      var p = SPOTS[g], list = [].concat(chosen[g] || []), cols = Math.ceil(Math.sqrt(list.length)), rows = Math.ceil(list.length / cols);
+      out += '<g transform="translate(' + p[0] + ' ' + p[1] + ') scale(' + p[2] + ')">';
+      if (!list.length) out += '<circle r="38" fill="none" stroke="#7d8785" stroke-width="2.5" stroke-dasharray="7 7"/>';
+      var size = cols > 1 ? 1.12 / cols : 1;       // several foods share the space in a small grid
+      list.forEach(function (id, i) {
+        var row = Math.floor(i / cols), inRow = Math.min(cols, list.length - row * cols);
+        out += '<g transform="translate(' + ((i % cols) - (inRow - 1) / 2) * 96 * size + " " + (row - (rows - 1) / 2) * 96 * size + ") scale(" + size + ')"><g' + (id === lastItem ? ' class="pop"' : "") + ">" + ART[id]() + "</g></g>";
+      });
+      out += "</g>";
     });
     return out + "</svg>";
   }
@@ -213,6 +231,11 @@
         '</div><p class="iron"><b>' + esc(f.iron) + "</b> " + tx(S.foods.unit) + '</p></div><p class="idea">' + tx(f.idea) + "</p></li>";
     }).join("");
 
+    $("journey").innerHTML = S.science.journey.map(function (j) { return "<li>" + icon(j.art) + "<h4>" + tx(j.title) + "</h4><p>" + tx(j.text) + "</p></li>"; }).join("");
+    $("ironMix").innerHTML = S.science.mix.map(function (m) {
+      return '<li class="' + (m.helps ? "helps" : "slows") + '">' + icon(m.art) + "<div><h4>" + tx(m.title) + "</h4><p>" + tx(m.text) + "</p></div></li>";
+    }).join("");
+    renderStages();
     $("have").innerHTML = S.ration.have.map(function (h) {
       return '<button type="button" data-have="' + h.id + '" aria-pressed="' + !!have[h.id] + '">' + icon(h.art) + tx(h) + "</button>";
     }).join("");
@@ -256,27 +279,55 @@
     }).join("");
   }
 
+  /* -------------------- Stages of low iron (science) ------------------ */
+  function renderStages() {
+    var s = S.science;
+    if (!$("stageBtns").children.length) {
+      $("stageBtns").innerHTML = s.stages.map(function (x, i) { return '<button type="button" data-stage="' + i + '"></button>'; }).join("");
+      $("stageBars").innerHTML = s.bars.map(function () { return '<div><p><span></span> <b></b></p><div class="bar"><span></span></div></div>'; }).join("");
+    }
+    each("#stageBtns button", function (b, i) { b.textContent = t(s.stages[i]); b.setAttribute("aria-pressed", String(i === stage)); });
+    each("#stageBars > div", function (d, i) {
+      var level = s.stages[stage].levels[i];
+      d.querySelector("p span").textContent = t(s.bars[i]);
+      d.querySelector("b").textContent = t(s.words[level >= 80 ? 0 : level >= 30 ? 1 : 2]);
+      d.querySelector(".bar span").style.width = level + "%";
+    });
+    setText("stageText", t(s.stages[stage].text));
+  }
   /* ------------------------- Build your plate ------------------------ */
-  function chosenItem(group) {
-    return group.items.filter(function (i) { return i.id === plate[group.id]; })[0];
+  // plate = { grain: ["ragi", "rice"], pulse: ["none"] }. A group that is not in it is still to be picked.
+  function picks(group) {
+    return (plate[group.id] || []).map(function (id) {
+      return id === "none" ? { id: "none", en: S.plate.none.en, kn: S.plate.none.kn } : group.items.filter(function (i) { return i.id === id; })[0];
+    });
   }
   function renderPlateForm() {
     var groups = S.plate.groups;
     $("plateForm").innerHTML = '<div class="steps">' + groups.map(function (g, i) {
       return '<button type="button" data-step="' + i + '">' + tx(g) + "<small></small></button>";
     }).join("") + "</div>" + groups.map(function (g, i) {
-      var next = groups[i + 1];
-      return "<fieldset hidden><legend>" + tx(g) + '</legend><div class="opts">' + g.items.map(function (item) {
-        return '<label class="opt"><input type="radio" name="' + g.id + '" value="' + item.id + '"' + (plate[g.id] === item.id ? " checked" : "") + "><span>" + icon(item.id) + tx(item) + "</span></label>";
+      var next = groups[i + 1], none = { id: "none", en: S.plate.none.en, kn: S.plate.none.kn };
+      return "<fieldset hidden><legend>" + tx(g) + '</legend><p class="pick-many">' + tx(S.plate.pickMany) + '</p><div class="opts">' + g.items.concat(none).map(function (item) {
+        return '<label class="opt' + (item.id === "none" ? " opt-none" : "") + '"><input type="checkbox" name="' + g.id + '" value="' + item.id + '"' + ((plate[g.id] || []).indexOf(item.id) >= 0 ? " checked" : "") + "><span>" + icon(item.id) + tx(item) + "</span></label>";
       }).join("") + "</div>" + (next ? '<button type="button" class="btn btn-main next-group" data-step="' + (i + 1) + '">' + tx(S.plate.nextGroup) + " " + tx(next) + "</button>" : "") + "</fieldset>";
     }).join("");
     showStep();
   }
+  function onPlateChange(e) {
+    var id = e.target.name, value = e.target.value, list = plate[id] || [];
+    if (!e.target.checked) list = list.filter(function (x) { return x !== value; });
+    else if (value === "none") list = ["none"];                                     // "None" clears the others
+    else list = list.filter(function (x) { return x !== "none"; }).concat(value);   // any food clears "None"
+    if (list.length) plate[id] = list; else delete plate[id];
+    each('#plateForm input[name="' + id + '"]', function (box) { box.checked = list.indexOf(box.value) >= 0; });
+    renderPlate(e.target.checked ? value : "");
+  }
   function showStep() {      // one food group at a time
     each("#plateForm fieldset", function (f, i) { f.hidden = i !== plateStep; });
     each("#plateForm .steps button", function (b, i) {
-      var item = chosenItem(S.plate.groups[i]);
-      b.lastChild.textContent = item ? t(item) : "";
+      var list = picks(S.plate.groups[i]);
+      b.lastChild.textContent = list.length ? t(list[0]) + (list.length > 1 ? " +" + (list.length - 1) : "") : "";
       if (i === plateStep) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
     });
   }
@@ -287,28 +338,39 @@
     showStep();
     document.querySelectorAll("#plateForm .steps button")[plateStep].focus({ preventScroll: true });
   }
-  function renderPlate(lastGroup) {
-    var p = S.plate, picked = [], missing = [], tags = {}, notes = "";
+  function renderPlate(lastItem) {
+    var p = S.plate, names = [], missing = [], tags = {}, notes = "", less = "", html = "";
     p.groups.forEach(function (g) {
-      var item = chosenItem(g);
-      if (item) {
-        picked.push(t(item));
-        if (item.tag) tags[item.tag] = t(item);
-        if (item.note) notes += "<li><strong>" + tx(item) + ":</strong> " + tx(item.note) + "</li>";
-      } else missing.push(t(g));
+      var list = picks(g);
+      if (!list.length) missing.push(t(g));
+      list.forEach(function (item) {
+        if (item.id === "none") return;
+        names.push(t(item));
+        if (item.tag) (tags[item.tag] = tags[item.tag] || []).push(t(item));
+        if (g.id === "pulse" && item.tag !== "less") tags.pulse = true;
+        var line = "<li><strong>" + tx(item) + ":</strong> " + tx(item.note) + "</li>";
+        if (item.tag === "less") less += line; else notes += line;
+      });
     });
     $("plateNotes").innerHTML = notes ? "<h3>" + tx(p.notesTitle) + "</h3><ul>" + notes + "</ul>" : "";
     showStep();
-    $("plateArt").innerHTML = plateSvg(plate, picked.length ? t(p.onPlate) + " " + picked.join(", ") : t(p.empty), lastGroup);
+    $("plateArt").innerHTML = plateSvg(plate, names.length ? t(p.onPlate) + " " + names.join(", ") : t(p.empty), lastItem);
 
-    var html = "";
-    if (tags.vitc) html += '<p class="msg msg-good">' + tx(p.vitc) + "</p>";
-    if (tags.tea) html += '<p class="msg msg-wait">' + esc(tags.tea) + ": " + tx(p.tea) + "</p>";
-    if (!picked.length) html += '<p class="msg msg-tip">' + tx(p.start) + "</p>";
-    else if (missing.length) html += '<p class="msg msg-tip">' + tx(p.missing) + " " + esc(missing.join(", ")) + "</p>";
+    function box(cls, title, items) {
+      return items ? '<div class="msg ' + cls + '"><strong>' + tx(title) + "</strong><ul>" + items + "</ul></div>" : "";
+    }
+    function row(item) { return "<li>" + tx(item) + "</li>"; }
+    if (missing.length === p.groups.length) html = '<p class="msg msg-tip">' + tx(p.start) + "</p>";
     else {
-      var tip = tags.tea ? p.tryTea : !tags.vitc ? p.tryVitc : !tags.green ? p.tryGreen : !tags.ragi ? p.tryRagi : p.tryVariety;
-      html += '<p class="msg msg-tip"><strong>' + tx(p.tryTitle) + "</strong> " + tx(tip) + "</p>";
+      html += box("msg-good", p.goodTitle, (tags.ragi ? row(p.goodRagi) : "") + (tags.pulse ? row(p.goodPulse) : "") + (tags.green ? row(p.goodGreen) : "") + (tags.vitc ? row(p.vitc) : ""));
+      if (tags.tea) html += '<p class="msg msg-wait">' + esc(tags.tea.join(", ")) + ": " + tx(p.tea) + "</p>";
+      // Advice is given only about groups that are already picked
+      var tips = (tags.tea ? row(p.tryTea) : "") + (plate.pulse && !tags.pulse ? row(p.tryPulse) : "") + (plate.veg && !tags.green ? row(p.tryGreen) : "") +
+        (plate.veg && plate.side && !tags.vitc && !tags.tea ? row(p.tryVitc) : "") + (plate.grain && !tags.ragi ? row(p.tryRagi) : "");
+      html += box("msg-tip", p.tryTitle, tips);
+      html += box("msg-less", p.lessTitle, less);
+      if (missing.length) html += '<p class="msg msg-tip">' + tx(p.missing) + " " + esc(missing.join(", ")) + "</p>";
+      else if (!tips && !less) html += '<p class="msg msg-tip"><strong>' + tx(p.tryVariety) + "</strong></p>";
     }
     $("plateFeedback").innerHTML = html;
   }
@@ -406,43 +468,6 @@
     $("mealTip").textContent = t(!any ? r.haveNone : !found.length ? r.noMeal : have.lemon ? r.withLemon : have.tomato || have.amla ? r.withVitc : r.noLemon);
   }
 
-  /* ------------------ Game: with the meal, or later? ------------------ */
-  function sortItem(entry) {
-    var g = S.plate.groups.filter(function (x) { return x.id === entry.group; })[0];
-    return g.items.filter(function (x) { return x.id === entry.id; })[0];
-  }
-  function renderSort() {
-    var s = S.sort, total = s.items.length, entry = s.items[sort.index];
-    var html = "<h3>" + tx(s.title) + "</h3><p>" + tx(s.intro) + "</p>";
-    if (entry) {
-      html += '<div class="sort-now">' + icon(entry.id) + "<strong>" + tx(sortItem(entry)) + "</strong><span>" + esc(fill(t(s.left), sort.index + 1, total)) + "</span></div>";
-    } else {
-      html += '<div class="sort-now"><strong id="sortDone" tabindex="-1">' + esc(fill(t(s.done), sort.score, total)) + '</strong><button type="button" class="btn btn-main" data-again="1">' + tx(s.again) + "</button></div>";
-    }
-    html += '<div class="trays">' + ["meal", "later"].map(function (place) {
-      var inside = sort.placed[place].map(icon).join("");
-      return '<button type="button" class="tray ' + place + '" data-tray="' + place + '"' + (entry ? "" : " disabled") + "><span>" + tx(s[place]) + '</span><span class="tray-items">' + inside + "</span></button>";
-    }).join("") + '</div><p class="sort-msg" role="status">';
-    if (sort.last) {
-      html += "<strong>" + tx(sort.last.ok ? s.right : s.wrong) + "</strong> " + tx(sortItem(sort.last.entry)) + ": " + tx(sort.last.entry.place === "meal" ? s.whyMeal : s.whyLater);
-    }
-    $("sortGame").innerHTML = html + "</p>";
-  }
-  function onSortClick(e) {
-    var b = e.target.closest("button");
-    if (!b || b.disabled) return;
-    var place = b.getAttribute("data-tray");
-    if (place) {
-      var entry = S.sort.items[sort.index], ok = place === entry.place;
-      if (ok) sort.score++;
-      sort.placed[entry.place].push(entry.id);     // always lands in the correct place
-      sort.last = { ok: ok, entry: entry };
-      sort.index++;
-    } else sort = newSort();
-    renderSort();
-    ($("sortDone") || document.querySelector('[data-tray="' + (place || "meal") + '"]')).focus({ preventScroll: true });
-  }
-
   /* -------------------------- Myths: guess first ---------------------- */
   function renderMyths() {
     var m = S.myths;
@@ -463,11 +488,11 @@
     film: function () { film.time = 0; playFilm(); },
     slide: function (cue, part) { $("ironSlider").value = 1 + Math.round(9 * Math.min(1, part * 1.25)); renderIron(); },
     vote: function (cue) { plateStep = cue.group; showStep(); },
-    pick: function (cue) { if (!plate[S.plate.groups[cue.group].id]) DO.force(cue); },   // keeps the class's own choice
+    pick: function (cue) { var now = plate[S.plate.groups[cue.group].id]; if (!now || now[0] === "none") DO.force(cue); },   // keeps the class's own choice
     force: function (cue) {
       var id = S.plate.groups[cue.group].id;
-      plate[id] = cue.item; plateStep = cue.group;
-      renderPlateForm(); renderPlate(id);
+      plate[id] = [cue.item]; plateStep = cue.group;
+      renderPlateForm(); renderPlate(cue.item);
     },
     ask: function (cue) { quiz = { index: cue.question, picked: null, score: 0, done: false }; renderQuiz(); },
     answer: function (cue) { if (quiz.picked === null) { quiz.picked = S.quiz.questions[cue.question].answer; renderQuiz(); } }
@@ -620,7 +645,7 @@
   function stopSpeaking() { if (speech) speech.cancel(); speaking = null; renderListen(); }
   function renderListen() {
     var canSpeak = !!voiceFor(lang);
-    ["what", "signs", "care", "foods", "ration", "help"].forEach(function (id) {
+    ["what", "signs", "care", "foods", "science", "ration", "help"].forEach(function (id) {
       var b = $("listen-" + id);
       if (!b) {
         b = document.createElement("button");
@@ -636,7 +661,7 @@
     pauseFilm();
     stopSpeaking();
     var lines = [];
-    each("#" + id + " h2, #" + id + " h3, #" + id + " p, #" + id + " li", function (el) {
+    each("#" + id + " h2, #" + id + " h3, #" + id + " h4, #" + id + " p, #" + id + " li", function (el) {
       if (el.querySelector("h3, p") || el.closest(".flow, details") || el.classList.contains("small")) return;
       if (el.textContent.trim()) lines.push(el.textContent.trim());
     });
@@ -835,7 +860,6 @@
     renderIron();
     renderPeople();
     renderMeals();
-    renderSort();
     renderMyths();
     renderTimer();
     renderMore();
@@ -851,6 +875,10 @@
   buildVessel();
   buildPeople();
   startFilm();
+  $("stageBtns").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-stage]");
+    if (b) { stage = Number(b.getAttribute("data-stage")); renderStages(); }
+  });
   $("plateForm").addEventListener("click", onStepClick);
 
   $("ironSlider").addEventListener("input", renderIron);
@@ -862,7 +890,6 @@
     var b = e.target.closest("button");
     if (b) { lastHave = b.getAttribute("data-have"); have[lastHave] = !have[lastHave]; renderMeals(); }
   });
-  $("sortGame").addEventListener("click", onSortClick);
   $("mythList").addEventListener("click", function (e) {
     var b = e.target.closest("button");
     if (!b) return;
@@ -873,7 +900,10 @@
   });
   $("plateSurprise").addEventListener("click", function () {
     plateStep = 0;
-    S.plate.groups.forEach(function (g) { plate[g.id] = g.items[Math.floor(Math.random() * g.items.length)].id; });
+    S.plate.groups.forEach(function (g) {        // one or two foods from each group
+      var a = Math.floor(Math.random() * g.items.length), b = Math.floor(Math.random() * g.items.length);
+      plate[g.id] = a === b || Math.random() < 0.5 ? [g.items[a].id] : [g.items[a].id, g.items[b].id];
+    });
     renderPlateForm();
     renderPlate();
   });
@@ -906,7 +936,7 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && $("nav").classList.contains("open")) { setMenu(false); $("menuBtn").focus(); }
   });
-  $("plateForm").addEventListener("change", function (e) { plate[e.target.name] = e.target.value; renderPlate(e.target.name); });
+  $("plateForm").addEventListener("change", onPlateChange);
   $("plateForm").addEventListener("submit", function (e) { e.preventDefault(); });
   $("plateReset").addEventListener("click", function () { plate = {}; plateStep = 0; renderPlateForm(); renderPlate(); });
   $("quizBox").addEventListener("click", onQuizClick);
